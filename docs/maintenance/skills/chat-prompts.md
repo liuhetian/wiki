@@ -4,7 +4,7 @@ description: "对话提示词（chat-prompts）的维护记录：17 段取自 pr
 
 # 对话提示词（chat-prompts）
 
-[对话提示词](../../skills/chat-prompts/index.md)的维护记录。19 段整页 prompt 来自三处，另有一页短句来自第四处；概要项目（当时称粗讲）、细讲项目原来也在这里，2026-10-20 挪成了顶层的[调研项目](project-research.md)。
+[对话提示词](../../skills/chat-prompts/index.md)、[编程指令](../../skills/coding-prompts/index.md)与[新建项目](../../skills/new-project/index.md)（架构先知、范围铁闸）共用的维护记录。19 段整页 prompt 来自三处，另有一页短句来自第四处；概要项目（当时称粗讲）、细讲项目原来也在这里，2026-10-20 挪成了顶层的[调研项目](project-research.md)；2026-12-03 按阶段拆开：起盘用的架构先知、范围铁闸迁进[新建项目](../../skills/new-project/index.md)当子 skill，开发排障与上线用的 5 页（实事求是、根因追踪、骨架阅读、上线体检、指挥 Agent 的短句）连同后两者的原文存档拆进[编程指令](../../skills/coding-prompts/index.md)，放进「写代码」组与新建项目、文档开发法、骨架开发法并列。
 
 ## prompt-cards.cyanfish.site { #prompt-cards }
 
@@ -52,10 +52,10 @@ description: "对话提示词（chat-prompts）的维护记录：17 段取自 pr
 
 ## 公众号《许愿式编程上线前》 { #wechat-launch-review }
 
-[上线体检](../../skills/chat-prompts/launch-review.md)取自这里。
+[上线体检](../../skills/coding-prompts/launch-review.md)取自这里。
 
 - **上游**：微信公众号文章《许愿式编程上线前，把这段话复制给你的AI》[^wechat]，号名刘小排r（`gh_d56f73c13a02`），署名刘小排，2026-10-23 15:48 发布，没写许可证。开头那段中文审查要求是刘小排加的；后面的英文清单，他注明出自 Limestone Digital 创始人 Mark Ajzenstadt，本意是提醒觉得有了 Vibe Coding 就不需要程序员的人。Mark 的原帖没有追
-- **存档**：标题、正文存在 [`assets/wechat-RURNTQi/article.md`](../../skills/chat-prompts/assets/wechat-RURNTQi/article.md)，一字没改。2026-11-05 用 agent-io 的 [`wechat_mp.py`](../../skills/agent-io/scripts/wechat_mp.py) 从文章页直接取，没花钱；正文没有图，封面没存
+- **存档**：标题、正文存在 [`assets/wechat-RURNTQi/article.md`](../../skills/coding-prompts/assets/wechat-RURNTQi/article.md)，一字没改。2026-11-05 用 agent-io 的 [`wechat_mp.py`](../../skills/agent-io/scripts/wechat_mp.py) 从文章页直接取，没花钱；正文没有图，封面没存
 - **跳过**：清单结尾「Oh, and besides…」那句和 13 条「还需要什么人」—— 从代码里查不出来，AI 只能答「无法确认」；作者自己的看法：许愿式编程、「AI 懂不等于你懂」、「不是万能咒语」；文末「延伸阅读」链的另一篇没有打开
 - **翻译之外的改动**：
     - 开头的审查要求一字没改，从代码块挪成页面正文，「要求：」下面五行改成列表
@@ -66,10 +66,10 @@ description: "对话提示词（chat-prompts）的维护记录：17 段取自 pr
 
 ## linux.do《指挥Agent最爱用的Prompt》 { #linuxdo-agent-lines }
 
-[指挥 Agent 的短句](../../skills/chat-prompts/agent-lines.md)取自这里。
+[指挥 Agent 的短句](../../skills/coding-prompts/agent-lines.md)取自这里。
 
 - **上游**：linux.do 帖子《指挥Agent最爱用的Prompt！转载自数字生命卡兹克，收集使用，可收藏》，flamecode 2026-11-17 发，没写许可证，原帖链接未留。帖子说转载自数字生命卡兹克、又自己搜集了一些，哪几条出自谁没有标；卡兹克的原文没有追。帖尾转述 Lauren Tan 的「信任倒金字塔」和内外双循环，出处也没有给
-- **存档**：用户从帖子页粘贴的正文存在 [`assets/linuxdo-flamecode/post.md`](../../skills/chat-prompts/assets/linuxdo-flamecode/post.md)，一字没改，编号残缺照留；论坛页头的标签、浏览量没存，回帖没有抓
+- **存档**：用户从帖子页粘贴的正文存在 [`assets/linuxdo-flamecode/post.md`](../../skills/coding-prompts/assets/linuxdo-flamecode/post.md)，一字没改，编号残缺照留；论坛页头的标签、浏览量没存，回帖没有抓
 - **跳过**：19 条收 15 句（第 14 条是两句）。2026-12-03 又拿掉「整场讨论都不许迎合」一句，剩 14 句：它同样挪进了新建项目的常驻 prompt 菜单。第 5 条跨领域找最优解，被第 11 条包含；第 9 条找最慢的 PR，没说「慢」指什么；第 12 条低熵运行，是口号，第 15 条是能照做的版本；第 16 条只留「至少 3 种」并进第 6 条，「Level: xHigh」不要；第 19 条和第 17 条重，靠「不安全、偏执、疯狂」推模型的写法不要。Lauren Tan 那段是观点不是 prompt，只取一句进第 10 条
 - **翻译之外的改动**：
     - 不拆成一句一页，15 句放进一页，按使用时机分六组，每句一个代码块单独复制；每句前的「什么时候用」是本站写的

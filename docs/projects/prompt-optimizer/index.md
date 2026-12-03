@@ -17,7 +17,7 @@ description: "Prompt Optimizer 概要：不是提示词库，是提示词工作�
 前提相反：它认为 prompt 写得越完整、越结构化越好，让模型扩写、再让模型打分来验证；本 wiki 认为好 prompt 来自领域知识和实测，让模型改写反而会丢掉实测过的细节。
 
 - **知识放哪**：它在通用的改写指令里；本 wiki 在领域数据和守则里 —— [手绘风格出图](../../skills/handdraw/index.md#activation)按编号从画风、版式、主题色库里拼，画法特征要求逐字照抄，不让模型改写
-- **写成什么样**：它的系统提示词模板套 LangGPT 骨架，分析版要求每节凑满 5 条；本 wiki 收[对话提示词](../../skills/chat-prompts/index.md)时专门删掉了「# Role：」开头，给 agent 的[短句](../../skills/chat-prompts/agent-lines.md)只有一两行
+- **写成什么样**：它的系统提示词模板套 LangGPT 骨架，分析版要求每节凑满 5 条；本 wiki 收[对话提示词](../../skills/chat-prompts/index.md)时专门删掉了「# Role：」开头，给 agent 的[短句](../../skills/coding-prompts/agent-lines.md)只有一两行
 - **怎么验证**：它让模型打分、两两比较；本 wiki 靠真跑 —— Gallery 每条 prompt 配实测样图，[自己跑通的 prompt](../../skills/wiki-guide/skill.md#own-prompt)把实测那次的值留作填空的提示
 - **调用次数**：它评估一轮要调好几次模型；本 wiki 能用脚本的机械活不交给模型，活例[小说转漫剧](../../skills/video-gen/novel-to-comic-drama/index.md#pipeline)
 

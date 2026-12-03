@@ -1,6 +1,6 @@
 ---
 name: 新建项目
-description: "用户要新建一个项目、还没开始写代码时用：先让用户写好只有标题、背景、决策的 README，再照 README 推荐常驻 prompt、harness 和 skill，用户定了才写进 AGENTS.md；做完之前不写代码；常驻 prompt 的菜单在这里，编码守则是它的子 skill"
+description: "用户要新建一个项目、还没开始写代码时用：先让用户写好只有标题、背景、决策的 README（可选用范围铁闸、架构先知协助定边界与选型），再照 README 推荐常驻 prompt、harness 和 skill，用户定了才写进 AGENTS.md；做完之前不写代码；编码守则、范围铁闸、架构先知是它的子 skill"
 ---
 
 # 新建项目
@@ -19,10 +19,15 @@ README 是用户写的，写给人读。你只做这些：
 
 ## 2. 探索和决策
 
-问用户要不要先探索：放在哪跑、数据存在哪、最大的限制是什么。有标准答案的项目可以跳过这一步。
+问用户要不要先一起把范围、架构和边界聊透（放在哪跑、数据存在哪、这版不做什么、最大的限制是什么）。有标准答案的项目可以跳过这一步。
 
-- 要探索就写探测脚本实测，或者查文档；要把想法问清楚，用[盘问我](../grilling.md)
-- 探索的结论写成决策，放在背景后面。你起草，用户改；用户改过的话不再动
+按用户卡在哪儿，按需用下面这些方式协助探讨：
+
+- 想法还没聊透，用[盘问我](../grilling.md)一轮轮追问
+- 怕一开始铺太大，用[范围铁闸](scope-lock.md)先锁死完成标准和至少 3 条不做什么
+- 技术方案或架构拿不准，用[架构先知](architect.md)列约束、比方案代价；涉及平台或性能边界，写探测脚本实测或查文档
+
+探索的结论写成决策，放在背景后面。你起草，用户改；用户改过的话不再动。
 
 每条决策三段：
 
@@ -67,11 +72,11 @@ README 是用户写的，写给人读。你只做这些：
 
 ### skill
 
-用到才读，不写进文件，告诉用户有这几个就行：
+用到才读，不写进文件，告诉用户开工后有[编程指令](../coding-prompts/index.md)这一组可按需调用：
 
-- [盘问我](../grilling.md) —— 定决策之前，一轮轮追问
-- [范围铁闸](../chat-prompts/scope-lock.md) —— 开工前先列出不做什么
-- [指挥 Agent 的短句](../chat-prompts/agent-lines.md) —— 对话里临时接一句，给一个方向
+- [指挥 Agent 的短句](../coding-prompts/agent-lines.md) —— 对话里临时接一句，给一个方向
+- [根因追踪](../coding-prompts/root-cause.md) / [骨架阅读](../coding-prompts/skeleton-read.md) —— 排障或读大段代码时用
+- [上线体检](../coding-prompts/launch-review.md) —— 正式上线前按清单审一遍代码和配置
 
 ## 4. 写进 AGENTS.md
 
@@ -88,6 +93,6 @@ README 是用户写的，写给人读。你只做这些：
 
 ---
 
-维护记录：[编码守则从哪来](../../maintenance/skills/coding-rules.md)、[界面那一句从哪来](../../maintenance/skills/ui-no-labels.md)。正常使用不用看，出问题再看。
+维护记录：[编码守则从哪来](../../maintenance/skills/coding-rules.md)、[界面那一句从哪来](../../maintenance/skills/ui-no-labels.md)、[架构先知与范围铁闸从哪来](../../maintenance/skills/chat-prompts.md)。正常使用不用看，出问题再看。
 
 </div>

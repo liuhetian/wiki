@@ -177,7 +177,7 @@ plugins:
         skills/collab/prompt-cards/index.md: skills/chat-prompts/index.md
         skills/collab/prompt-cards/MIRROR.md: maintenance/skills/chat-prompts.md
         skills/collab/prompt-cards/reference/persona.md: skills/chat-prompts/index.md
-        skills/collab/prompt-cards/reference/persona.md#role-architect: skills/chat-prompts/architect.md
+        skills/collab/prompt-cards/reference/persona.md#role-architect: skills/new-project/architect.md
         skills/collab/prompt-cards/reference/persona.md#role-talent-miner: skills/chat-prompts/talent-miner.md
         skills/collab/prompt-cards/reference/persona.md#role-life-designer: skills/chat-prompts/life-designer.md
         skills/collab/prompt-cards/reference/persona.md#role-critic: skills/chat-prompts/critic.md
@@ -191,11 +191,11 @@ plugins:
         skills/collab/prompt-cards/reference/playbook.md#flow-first-principles: skills/chat-prompts/first-principles.md
         skills/collab/prompt-cards/reference/playbook.md#flow-cross-domain: skills/chat-prompts/cross-domain.md
         skills/collab/prompt-cards/reference/playbook.md#flow-steelman: skills/chat-prompts/steelman.md
-        skills/collab/prompt-cards/reference/playbook.md#flow-debug: skills/chat-prompts/root-cause.md
+        skills/collab/prompt-cards/reference/playbook.md#flow-debug: skills/coding-prompts/root-cause.md
         skills/collab/prompt-cards/reference/guard.md: skills/chat-prompts/index.md
-        skills/collab/prompt-cards/reference/guard.md#trap-scope: skills/chat-prompts/scope-lock.md
+        skills/collab/prompt-cards/reference/guard.md#trap-scope: skills/new-project/scope-lock.md
         skills/collab/prompt-cards/reference/guard.md#trap-plain: skills/chat-prompts/plain-talk.md
-        skills/collab/prompt-cards/reference/guard.md#trap-facts: skills/chat-prompts/seek-truth.md
+        skills/collab/prompt-cards/reference/guard.md#trap-facts: skills/coding-prompts/seek-truth.md
         # 2026-10-16 B站视频笔记按新规范重新吸纳：来源进维护目录，下载和转写改走 agent-io
         skills/bili-note/MIRROR.md: maintenance/skills/video-note.md
         # 2026-10-17 B站视频笔记改成通用的视频笔记，目录 bili-note 改 video-note
@@ -335,7 +335,7 @@ plugins:
         skills/collab/image-prompt-reverse/seven-dimensions/assets/linux-do-2729491/MIRROR.md: maintenance/skills/seven-dimensions.md
         # 2026-10-23 和 AI 协作拆开：五个子 skill 上提到 skills/ 下，同属「写作与协作」组
         skills/collab/index.md: skills/index.md#collab
-        skills/collab/chat-prompts/architect.md: skills/chat-prompts/architect.md
+        skills/collab/chat-prompts/architect.md: skills/new-project/architect.md
         skills/collab/chat-prompts/assets/xhs-6abf6887/post.md: skills/chat-prompts/assets/xhs-6abf6887/post.md
         skills/collab/chat-prompts/critic.md: skills/chat-prompts/critic.md
         skills/collab/chat-prompts/cross-axis.md: skills/chat-prompts/cross-axis.md
@@ -348,9 +348,9 @@ plugins:
         skills/collab/chat-prompts/life-designer.md: skills/chat-prompts/life-designer.md
         skills/collab/chat-prompts/plain-talk.md: skills/chat-prompts/plain-talk.md
         skills/collab/chat-prompts/prompt-refine.md: skills/chat-prompts/prompt-refine.md
-        skills/collab/chat-prompts/root-cause.md: skills/chat-prompts/root-cause.md
-        skills/collab/chat-prompts/scope-lock.md: skills/chat-prompts/scope-lock.md
-        skills/collab/chat-prompts/seek-truth.md: skills/chat-prompts/seek-truth.md
+        skills/collab/chat-prompts/root-cause.md: skills/coding-prompts/root-cause.md
+        skills/collab/chat-prompts/scope-lock.md: skills/new-project/scope-lock.md
+        skills/collab/chat-prompts/seek-truth.md: skills/coding-prompts/seek-truth.md
         skills/collab/chat-prompts/socratic.md: skills/chat-prompts/socratic.md
         skills/collab/chat-prompts/steelman.md: skills/chat-prompts/steelman.md
         skills/collab/chat-prompts/talent-miner.md: skills/chat-prompts/talent-miner.md
@@ -1070,25 +1070,20 @@ nav:
               - 查证与研究:
                   - 事实核查: skills/chat-prompts/fact-check.md
                   - 纵横分析法: skills/chat-prompts/cross-axis.md
-                  - 根因追踪: skills/chat-prompts/root-cause.md
-                  - 上线体检: skills/chat-prompts/launch-review.md
-                  - 实事求是: skills/chat-prompts/seek-truth.md
-                  - 骨架阅读: skills/chat-prompts/skeleton-read.md
               - 学概念:
                   - 双层解释法: skills/chat-prompts/dual-explain.md
                   - 人话翻译: skills/chat-prompts/plain-talk.md
-              - 写作与方案:
+              - 写作与提示词:
                   - 提示炼金: skills/chat-prompts/prompt-refine.md
                   - 毒舌审稿: skills/chat-prompts/critic.md
-                  - 架构先知: skills/chat-prompts/architect.md
-                  - 范围铁闸: skills/chat-prompts/scope-lock.md
               - 职业与人生:
                   - 深度天赋挖掘机: skills/chat-prompts/talent-miner.md
                   - 人生设计师: skills/chat-prompts/life-designer.md
-              - 指挥 Agent 的短句: skills/chat-prompts/agent-lines.md
       - 写代码:
           - 新建项目:
               - skills/new-project/index.md
+              - 范围铁闸: skills/new-project/scope-lock.md
+              - 架构先知: skills/new-project/architect.md
               - 编码守则: skills/new-project/coding-rules.md
           - 骨架开发法: skills/skeleton-dev.md
           - 文档开发法:
@@ -1096,6 +1091,13 @@ nav:
               - 从已有项目整理文档: skills/subwiki/from-existing.md
               - 动态数据: skills/subwiki/live.md
               - 吸纳子 wiki: skills/subwiki/absorb.md
+          - 编程指令:
+              - skills/coding-prompts/index.md
+              - 实事求是: skills/coding-prompts/seek-truth.md
+              - 骨架阅读: skills/coding-prompts/skeleton-read.md
+              - 根因追踪: skills/coding-prompts/root-cause.md
+              - 指挥 Agent 的短句: skills/coding-prompts/agent-lines.md
+              - 上线体检: skills/coding-prompts/launch-review.md
           - FastAPI 后端:
               - skills/fastapi/index.md
               - 项目布局: skills/fastapi/reference/项目布局.md

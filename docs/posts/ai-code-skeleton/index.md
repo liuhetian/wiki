@@ -226,7 +226,7 @@ graph TD
 
 目前还在实践中，所以未来再写。
 
-先用着的版本是一段对话 prompt：[骨架阅读](../../skills/chat-prompts/skeleton-read.md)。
+先用着的版本是一段对话 prompt：[骨架阅读](../../skills/coding-prompts/skeleton-read.md)。
 
 ## 交给 AI 照着做
 
