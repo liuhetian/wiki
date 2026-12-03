@@ -763,7 +763,7 @@ Zensical 本身跟到哪个版本、新版本升不升级，记在维护的[Zens
 
 ??? note "改了哪里"
 
-    规范写成 skill [使用 wiki 管理项目开发](../../skills/subwiki/index.md)：写文档的六个板块和 wiki 部署约定是必做的，写在入口；从已有项目整理文档、动态数据、吸纳各一页，用到才读。项目索引多一档「自有：」，第一个吸纳进来的是[牛牛便利贴](../clipboard/index.md)，7 页。全站机制只动了 `overrides/main.html`：页面的 meta 里有 `api_base`（来自子 wiki 目录的 `.meta.yml`）才输出 `<meta name="api-base">` 并引入 `skills/subwiki/scripts/live.js`，把正文里的 `{{ api("…").字段 }}` 换成接口当前的返回值；脚本和发给子项目的是同一份，不进 `extra_javascript`，别的页面不加载。主 wiki 没有后端，`.md` 镜像里的占位符不替换，AI 要实时值去读子服务自己的 `/wiki/x.md`。没选的做法：实验里主 wiki 的配置由脚本整份生成、页头列出所有子服务地址按路径前缀挑，本站 nav 是手写的，不生成。
+    规范写成 skill [文档开发法](../../skills/subwiki/index.md)：写文档的六个板块和 wiki 部署约定是必做的，写在入口；从已有项目整理文档、动态数据、吸纳各一页，用到才读。项目索引多一档「自有：」，第一个吸纳进来的是[牛牛便利贴](../clipboard/index.md)，7 页。全站机制只动了 `overrides/main.html`：页面的 meta 里有 `api_base`（来自子 wiki 目录的 `.meta.yml`）才输出 `<meta name="api-base">` 并引入 `skills/subwiki/scripts/live.js`，把正文里的 `{{ api("…").字段 }}` 换成接口当前的返回值；脚本和发给子项目的是同一份，不进 `extra_javascript`，别的页面不加载。主 wiki 没有后端，`.md` 镜像里的占位符不替换，AI 要实时值去读子服务自己的 `/wiki/x.md`。没选的做法：实验里主 wiki 的配置由脚本整份生成、页头列出所有子服务地址按路径前缀挑，本站 nav 是手写的，不生成。
 
 详见[子 wiki：项目自带文档，主 wiki 来收](subwiki.md)。
 

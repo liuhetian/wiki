@@ -24,12 +24,13 @@ copy_source: true
 - [写作口味](writing/index.md) —— 报纸版 HTML、滚动 deck、去 AI 味、檄文，互相独立的写作 skill
 - [盘问我（grilling）](grilling.md) —— 给方案、决定或想法做压力测试时用，说 grill（盘问）类触发词也算：AI 按设计树一轮一轮编号提问、每题附推荐答案，事实自己查、决策等用户答，达成一致前不动手（吸纳自 mattpocock/skills，中译；[维护记录](../maintenance/skills/grilling.md)）
 - [带文档盘问（grill-with-docs）](grill-with-docs/index.md) —— 想把方案或设计盘问清楚、同时留下文档时用：按盘问我一轮轮拷问，边问边把术语写进 `GLOSSARY.md`、把难以回退的决策写成 ADR；依赖的[领域建模](grill-with-docs/domain-modeling/index.md)聊术语、写 ADR 时也能单独用（吸纳自 mattpocock/skills，中译；[维护记录](../maintenance/skills/grill-with-docs.md)）
-- [对话提示词](chat-prompts/index.md) —— 按场景挑一段对话 prompt 照做：理清问题、查证研究、学概念、写作与方案、职业与人生五类共 18 个，每个是独立的 skill，整页能直接粘进对话框；在仓库里指挥 agent 另有一页 14 句短句（17 个取自 prompt-cards.cyanfish.site，去掉卡牌包装重组；说人话取自小红书 Krypto说AI 的《让AI说人话》；短句取自 linux.do flamecode 的帖子；[维护记录](../maintenance/skills/chat-prompts.md)）
+- [对话提示词](chat-prompts/index.md) —— 按场景挑一段对话 prompt 照做：理清问题、查证研究、学概念、写作与方案、职业与人生五类共 19 个，每个是独立的 skill，整页能直接粘进对话框；在仓库里指挥 agent 另有一页 14 句短句（17 个取自 prompt-cards.cyanfish.site，去掉卡牌包装重组；说人话取自小红书 Krypto说AI 的《让AI说人话》；短句取自 linux.do flamecode 的帖子；[维护记录](../maintenance/skills/chat-prompts.md)）
 
 ## 写代码
 
 - [新建项目](new-project/index.md) —— 用户要新建一个项目、还没开始写代码时用：先让用户写好只有标题、背景、决策的 README，再照 README 推荐常驻 prompt、harness 和 skill，用户定了才写进 `AGENTS.md`；做完之前不写代码；常驻 prompt 的菜单在这里，编码守则是它的子 skill（吸纳自 multica-ai/andrej-karpathy-skills，MIT，中译）
-- [使用 wiki 管理项目开发](subwiki/index.md) —— 自己开发的项目用 wiki 管文档时用：文档写在项目的 docs/ 里，六个固定板块讲背景与现状、需求、运维、开发、时间线和待办，再由项目的服务把它挂成站点，人读 HTML、AI 读 .md；要在文档里嵌接口的实时数据、要把它收进本 wiki 的项目板块，各有一页可选
+- [文档开发法](subwiki/index.md) —— 自己开发的项目要长期维护时用：文档写在项目的 `docs/` 里，六个固定板块讲背景与现状、需求、运维、开发、时间线和待办，由 AI 跟着代码维护；AI 也要来用这个项目时，再由项目的服务把它挂成站点，人读 HTML、AI 读 .md；要在文档里嵌接口的实时数据、要把它收进本 wiki 的项目板块，各有一页可选
+- [骨架开发法](skeleton-dev.md) —— 后端结构复杂、怕 AI 一次生成一大堆代码读不过来时用：先出一份结构是真的、函数体留空的骨架给人读和批准，再复制成副本写实码；之后改设计都先改骨架，用对齐检查脚本防两边漂移
 - [FastAPI 后端](fastapi/index.md) —— 依赖注入、SQLModel 分层建模、按需参考的一整套后端约定
 - [Dashboard 后台](dashboard/index.md) —— 形状目录 + 每形状一个可玩的活 demo
 - [数据可视化](data-visualization/index.md) —— 可视化 skill 的大目录；每套方法独立维护规则、模板与可运行 demo

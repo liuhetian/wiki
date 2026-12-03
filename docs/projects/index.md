@@ -13,7 +13,7 @@ copy_source: true
 - **粗讲**：几千字，主要功能各一个板块，展示机制、prompt、源码、配置或状态文件，按需实跑。活例：[wenai](wenai/index.md)。
 - **细讲**：从 baseline 的具体问题出发，沿功能线对照源码、验证效果与设计取舍。活例：[梨园](liyuan/index.md)。
 - **写书**：按学习目标组织复刻、对比或实验；从零复刻和做实验落项目，领域对比落文章。要求见调研入口。
-- **自有**：自己开发的项目照[使用 wiki 管理项目开发](../skills/subwiki/index.md)带的子 wiki，文档写在项目自己的仓库里，整个目录照[吸纳子 wiki](../skills/subwiki/absorb.md)拷进来；比细讲更细，管到运维、待办和接口参考，目录归项目，不在这里改。
+- **自有**：自己开发的项目照[文档开发法](../skills/subwiki/index.md)带的子 wiki，文档写在项目自己的仓库里，整个目录照[吸纳子 wiki](../skills/subwiki/absorb.md)拷进来；比细讲更细，管到运维、待办和接口参考，目录归项目，不在这里改。
 - **原地升级**：概要、粗讲、细讲沿用同一个目录和入口 URL；粗讲起将版本、实验与改动集中放[维护](../maintenance/index.md#projects)，同来源已有记录的复用。
 
 ## 按领域 { #projects }

@@ -94,13 +94,13 @@ README 是固定的，之后的东西按项目选配。把 README 和下面的�
 
 三样各有哪些可挑、AI 该按什么顺序做，写成了 skill：[新建项目](../skills/new-project/index.md)。新建项目时把它交给 AI，它会照 README 推荐，等我定了再写进 `AGENTS.md`。
 
-harness 现在有两种，管的层不一样：[docs 六板块](../skills/subwiki/index.md)管功能和规则，[骨架法](ai-code-skeleton/index.md)管代码结构。都开的时候，docs 里的架构和代码地图交给骨架，不写两份。
+harness 现在有两种，管的层不一样：[文档开发法](../skills/subwiki/index.md)管功能和规则，[骨架开发法](../skills/skeleton-dev.md)管代码结构（来由见[这篇文章](ai-code-skeleton/index.md)）。都开的时候，docs 里的架构和代码地图交给骨架，不写两份。
 
 六个板块里人只把关一个：`requirements`。它是 README 的下一层 —— README 讲为什么，它讲是什么。由 AI 从 README 展开成第一版，我逐条看；之后改功能先改它，代码跟着它走。
 
 ## 谁以谁为准
 
-选了 docs 六板块之后是四层东西，引用只往一个方向走：
+选了文档开发法之后是四层东西，引用只往一个方向走：
 
 ```mermaid
 graph LR

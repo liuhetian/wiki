@@ -225,3 +225,9 @@ graph TD
 一般是用于阅读学习别人的代码或者AI的大生成。
 
 目前还在实践中，所以未来再写。
+
+先用着的版本是一段对话 prompt：[骨架阅读](../../skills/chat-prompts/skeleton-read.md)。
+
+## 交给 AI 照着做
+
+正向的做法写成了 skill：[骨架开发法](../../skills/skeleton-dev.md)。

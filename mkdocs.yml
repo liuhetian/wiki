@@ -1073,6 +1073,7 @@ nav:
                   - 根因追踪: skills/chat-prompts/root-cause.md
                   - 上线体检: skills/chat-prompts/launch-review.md
                   - 实事求是: skills/chat-prompts/seek-truth.md
+                  - 骨架阅读: skills/chat-prompts/skeleton-read.md
               - 学概念:
                   - 双层解释法: skills/chat-prompts/dual-explain.md
                   - 人话翻译: skills/chat-prompts/plain-talk.md
@@ -1089,7 +1090,8 @@ nav:
           - 新建项目:
               - skills/new-project/index.md
               - 编码守则: skills/new-project/coding-rules.md
-          - 使用 wiki 管理项目开发:
+          - 骨架开发法: skills/skeleton-dev.md
+          - 文档开发法:
               - skills/subwiki/index.md
               - 从已有项目整理文档: skills/subwiki/from-existing.md
               - 动态数据: skills/subwiki/live.md
@@ -1485,7 +1487,7 @@ nav:
               - 七维拆解: maintenance/skills/seven-dimensions.md
               - 对话提示词: maintenance/skills/chat-prompts.md
               - 调研项目: maintenance/skills/project-research.md
-              - 使用 wiki 管理项目开发: maintenance/skills/subwiki.md
+              - 文档开发法: maintenance/skills/subwiki.md
               - 收纳分诊: maintenance/skills/collect.md
               - 整理视频为笔记: maintenance/skills/video-note.md
               - 花卉动态生长海报: maintenance/skills/flower-growth-poster.md
