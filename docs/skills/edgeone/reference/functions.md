@@ -75,4 +75,4 @@ edgeone.json 的 redirects（301）和 headers 在两条路上都生效
 - **`/x` 不带斜杠时平台直接给页面、不跳转**，页面里的相对地址全部解析错：每页在 `edgeone.json` 写一条 301
 - **`edgeone.json` 的 `headers` 规则会盖掉函数自己设的响应头**：`Cache-Control` 两处写成一样
 
-照 [wiki 部署约定](../../subwiki/index.md#site)在 Makers 上挂 wiki，就是上面几条的组合：页面是静态文件；`.md` 不上传，原文打进函数包，由顶层的那一个入口按路径返回；[占位符](../../subwiki/live.md)背后的接口在进程内调。
+照 [wiki 部署约定](../../subwiki/site.md)在 Makers 上挂 wiki，就是上面几条的组合：页面是静态文件；`.md` 不上传，原文打进函数包，由顶层的那一个入口按路径返回；[占位符](../../subwiki/live.md)背后的接口在进程内调。

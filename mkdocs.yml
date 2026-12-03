@@ -408,9 +408,8 @@ plugins:
         projects/wiki/zensical-upgrade/assets/releases.md: maintenance/zensical-upgrade/assets/releases.md
         # 2026-11-12 全站上锁从文章挪进 wiki 项目
         posts/static-site-lock.md: projects/wiki/static-site-lock.md
-        # 2026-11-17 项目文档、自己建站两页并进 skill 入口
+        # 2026-11-17 项目文档并进 skill 入口（2026-12-03 site.md 拆回独立页）
         skills/subwiki/project-docs.md: skills/subwiki/index.md#docs
-        skills/subwiki/site.md: skills/subwiki/index.md#site
 
 # 链接校验。0.0.53 及更早版本有并行竞态：同一份内容偶发（约 1/15 次构建）误报大量
 # "page does not exist"，产物 HTML 实测无差异，只能关掉。0.0.62 上复现不出来了 ——
@@ -1088,7 +1087,9 @@ nav:
           - 骨架开发法: skills/skeleton-dev.md
           - 文档开发法:
               - skills/subwiki/index.md
+              - 各板块写法与模板: skills/subwiki/sections.md
               - 从已有项目整理文档: skills/subwiki/from-existing.md
+              - wiki 部署约定: skills/subwiki/site.md
               - 动态数据: skills/subwiki/live.md
               - 吸纳子 wiki: skills/subwiki/absorb.md
           - 编程指令:

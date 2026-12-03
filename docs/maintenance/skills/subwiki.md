@@ -6,7 +6,7 @@ description: "文档开发法的维护记录：规范来自 2026-11-17 的一次
 
 [文档开发法](../../skills/subwiki/index.md)的维护记录。没有外部上游，两个来源都是自己的：
 
-- **站点和动态数据**：2026-11-17 的实验工程 `26.11/test-wiki`，一个纯静态主 wiki 加 FastAPI、Hono 两个子服务，三条需求（人和 AI 双读、文档里嵌实时数据、主 wiki 收纳子 wiki）都跑通。[wiki 部署约定](../../skills/subwiki/index.md#site)、[动态数据](../../skills/subwiki/live.md)和 `scripts/` 下的六个文件取自它
+- **站点和动态数据**：2026-11-17 的实验工程 `26.11/test-wiki`，一个纯静态主 wiki 加 FastAPI、Hono 两个子服务，三条需求（人和 AI 双读、文档里嵌实时数据、主 wiki 收纳子 wiki）都跑通。[wiki 部署约定](../../skills/subwiki/site.md)、[动态数据](../../skills/subwiki/live.md)和 `scripts/` 下的六个文件取自它
 - **项目文档**：自己写的一份内部手册里的「项目文档写作规范」，[给项目写文档](../../skills/subwiki/index.md#docs)照它收，流程一字未改，拆在[从已有项目整理文档](../../skills/subwiki/from-existing.md)
 
 ## 从来源改了什么 { #changes }

@@ -5,7 +5,7 @@ description: "子 wiki 的文档里要嵌接口实时数据时读：占位符怎
 
 # 动态数据
 
-文档里写占位符，读的时候换成接口当前返回的值。先照 [wiki 部署约定](index.md#site)把 wiki 挂出来。
+文档里写占位符，读的时候换成接口当前返回的值。先照 [wiki 部署约定](site.md)把 wiki 挂出来。
 
 ```markdown
 今天已调用 {{ api("/api/stats").total_calls }} 次。
