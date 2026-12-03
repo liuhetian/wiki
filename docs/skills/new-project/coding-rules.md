@@ -1,10 +1,10 @@
 ---
-name: 初始化项目
-description: "新项目初始化时用：让 AI 把四条编码守则写进项目根的 CLAUDE.md 或 AGENTS.md，之后每次会话都生效"
+name: 编码守则
+description: "怕 AI 顺手乱改、过度设计时用：让 AI 把四条编码守则写进项目根的 CLAUDE.md 或 AGENTS.md，之后每次会话都生效；可选，不是每个项目都要"
 license: MIT
 ---
 
-# 初始化项目
+# 编码守则
 
 把下面「要写入的守则」原样写进当前项目根目录的指令文件 —— 只读不写，换个会话就全丢了：
 
@@ -85,6 +85,6 @@ license: MIT
 
 ---
 
-维护记录：[从哪来、改了什么](../maintenance/skills/init-project.md)。正常使用不用看，出问题再看。
+维护记录：[从哪来、改了什么](../../maintenance/skills/coding-rules.md)。正常使用不用看，出问题再看。
 
 </div>

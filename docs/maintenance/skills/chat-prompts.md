@@ -38,7 +38,7 @@ description: "对话提示词（chat-prompts）的维护记录：17 段取自 pr
 
 ## 小红书《让AI说人话》 { #xhs-ste }
 
-[说人话（80% STE）](../../skills/chat-prompts/ste-plain.md)取自这里。
+「说人话（80% STE）」取自这里。2026-12-03 起它不再单独成页：那一句是整场生效的规矩，原样写进了[新建项目](../../skills/new-project/index.md)的常驻 prompt 菜单，写进 `AGENTS.md` 比每次粘进对话框合适。
 
 - **上游**：小红书笔记《让AI说人话，1.3万人收藏了这招》[^xhs]，作者 Krypto说AI｜AI Builder，2026-10-02 发布，没写许可证。笔记转述 Karpathy 的一条长推：照飞机维修手册的写作规范 ASD-STE100 让 AI 写。笔记里三段中文 prompt 是作者把规范译成中文要求写的，不是 Karpathy 的原话
 - **存档**：标题、正文存在 [`assets/xhs-6abf6887/post.md`](../../skills/chat-prompts/assets/xhs-6abf6887/post.md)，末尾按顺序贴 9 张图；同目录 `01`–`09` 是九张原图，1080×1440。2026-10-17 用 agent-io 的 [`xiaohongshu.py`](../../skills/agent-io/scripts/xiaohongshu.py)（当时还叫 `share_link.py`）抓的，背后是 TikHub 的 `xiaohongshu/app_v2/get_image_note_detail`
@@ -70,7 +70,7 @@ description: "对话提示词（chat-prompts）的维护记录：17 段取自 pr
 
 - **上游**：linux.do 帖子《指挥Agent最爱用的Prompt！转载自数字生命卡兹克，收集使用，可收藏》，flamecode 2026-11-17 发，没写许可证，原帖链接未留。帖子说转载自数字生命卡兹克、又自己搜集了一些，哪几条出自谁没有标；卡兹克的原文没有追。帖尾转述 Lauren Tan 的「信任倒金字塔」和内外双循环，出处也没有给
 - **存档**：用户从帖子页粘贴的正文存在 [`assets/linuxdo-flamecode/post.md`](../../skills/chat-prompts/assets/linuxdo-flamecode/post.md)，一字没改，编号残缺照留；论坛页头的标签、浏览量没存，回帖没有抓
-- **跳过**：19 条收 15 句（第 14 条是两句）。第 5 条跨领域找最优解，被第 11 条包含；第 9 条找最慢的 PR，没说「慢」指什么；第 12 条低熵运行，是口号，第 15 条是能照做的版本；第 16 条只留「至少 3 种」并进第 6 条，「Level: xHigh」不要；第 19 条和第 17 条重，靠「不安全、偏执、疯狂」推模型的写法不要。Lauren Tan 那段是观点不是 prompt，只取一句进第 10 条
+- **跳过**：19 条收 15 句（第 14 条是两句）。2026-12-03 又拿掉「整场讨论都不许迎合」一句，剩 14 句：它同样挪进了新建项目的常驻 prompt 菜单。第 5 条跨领域找最优解，被第 11 条包含；第 9 条找最慢的 PR，没说「慢」指什么；第 12 条低熵运行，是口号，第 15 条是能照做的版本；第 16 条只留「至少 3 种」并进第 6 条，「Level: xHigh」不要；第 19 条和第 17 条重，靠「不安全、偏执、疯狂」推模型的写法不要。Lauren Tan 那段是观点不是 prompt，只取一句进第 10 条
 - **翻译之外的改动**：
     - 不拆成一句一页，15 句放进一页，按使用时机分六组，每句一个代码块单独复制；每句前的「什么时候用」是本站写的
     - 原话照收，不扩写成分步骤的模版；去掉编号和「写结论常用的」「开局定场」「【洗掉ai味】」这类引子，句尾缺的句号补上

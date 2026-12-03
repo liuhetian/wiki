@@ -1,6 +1,6 @@
-<!-- 存档：GitHub Releases 原文，0.0.70、UI 0.0.37 及以前 2026-10-15 抓取，0.0.71–0.0.73、UI 0.0.38–0.0.40 2026-10-28 补抓，0.0.74、UI 0.0.41 2026-11-04 补抓，0.1.0–0.1.1、UI 0.0.42 2026-11-16 补抓。zensical：https://github.com/zensical/zensical/releases ；ui：https://github.com/zensical/ui/releases 。每个版本的正文原样放在代码块里，不渲染外链图片。 -->
+<!-- 存档：GitHub Releases 原文，0.0.70、UI 0.0.37 及以前 2026-10-15 抓取，0.0.71–0.0.73、UI 0.0.38–0.0.40 2026-10-28 补抓，0.0.74、UI 0.0.41 2026-11-04 补抓，0.1.0–0.1.1、UI 0.0.42 2026-11-16 补抓，0.1.2–0.1.4、UI 0.0.43–0.0.44 2026-12-02 补抓。zensical：https://github.com/zensical/zensical/releases ；ui：https://github.com/zensical/ui/releases 。每个版本的正文原样放在代码块里，不渲染外链图片。 -->
 
-# Zensical 0.0.63–0.1.1 与 UI 0.0.31–0.0.42 发布说明（存档）
+# Zensical 0.0.63–0.1.4 与 UI 0.0.31–0.0.44 发布说明（存档）
 
 ## zensical v0.0.63（2026-09-19）
 
@@ -371,6 +371,77 @@ The development server has received security improvements covering request valid
 - 0dc285f __compat__ – fix indentation for table-reader contents (#1130)
 ````
 
+## zensical v0.1.2（2026-11-17）
+
+<https://github.com/zensical/zensical/releases/tag/v0.1.2>
+
+````markdown
+## Summary
+
+This version updates `rustix` and `soupsieve` to address security advisories and adds support for the `llmstxt` preprocessing function, giving authors more control over the content generated for language models. It also corrects links to blog posts in excerpts and archives, fixes bracket escaping in edit URLs, and prevents meta descriptions from being escaped twice.
+
+## Changelog
+
+### Features
+
+- 1ca5e19 __zensical__, __compat__ – support llmstxt preprocess function (#1151)
+
+### Bug fixes
+
+- e4464e0 – update rustix for security advisory
+- 6215eb6 __zensical__, __compat__ – fix links to blog posts in excerpts and archives (#1157)
+- d763230 – upgrade soupsieve to address security advisory
+- bdc091a __zensical__, __compat__ – escape brackets when joining edit URIs (#1147)
+- 3a2be94 __zensical__, __compat__ – avoid double escaping meta descriptions
+````
+
+## zensical v0.1.3（2026-11-20）
+
+<https://github.com/zensical/zensical/releases/tag/v0.1.3>
+
+````markdown
+## Summary
+
+This version adds support for the `git-revision-date-localized` plugin. For previews behind a reverse proxy, `zensical serve` now accepts the `--external-origin` option to allow specific proxy URLs. It also correctly decodes escaped HTML entities in `llms.txt`, avoids redundant dependency watches under `docs/`, updates the UI to v0.0.43, and refreshes Docker runtime dependencies and checks.
+
+## Changelog
+
+### Features
+
+- b92e62c __zensical__, __compat__ – support git-revision-date-localized plugin
+- 4ccd8c8 __zensical__, __zensical-serve__, __compat__ – allow explicit reverse proxy origins in serve mode (#1150)
+
+### Bug fixes
+
+- 1006a7b __zensical__, __compat__ – correctly decode escaped HTML entities in llms.txt output (#1180)
+- 813ae8c – update ui to v0.0.43
+- a40cc67 __compat__, __docker__ – update Docker runtime dependencies and checks
+- 586cde9 __zensical__ – avoid redundant dependency watches under docs (#1168)
+````
+
+## zensical v0.1.4（2026-11-27）
+
+<https://github.com/zensical/zensical/releases/tag/v0.1.4>
+
+````markdown
+## Summary
+
+This version fixes Git revision dates and edit links on Windows, corrects escaped ampersands in `llms.txt`, and prevents long whitespace runs from stalling link validation. It also prevents oversized icons in Firefox Reader View, addresses a stack overflow when parsing nested `blob:` URLs, and updates Rust dependencies and Docker security packages. Additionally, the user interface is updated to v0.0.44, improving search breadcrumb contrast and adding 35 new icons.
+
+## Changelog
+
+### Bug fixes
+
+- dc4aaf7 __compat__ – avoid quadratic scan of whitespace runs in reference collector
+- c1ecc6e – update ui to v0.0.44
+- 8bee4d2 __compat__ – hide inline icons and emoji from reader view
+- cc80b37 __zensical__, __compat__ – unescape ampersands in link destinations in llmstxt output (#1192)
+- 858b116 __docker__ – require patched Alpine OpenSSL packages
+- c4d55b1 __compat__ – avoid Windows backslashes in edit URIs (#1187)
+- a76d3c3 __zensical__ – fix Git revision dates on Windows (#1184)
+- 2a9ade1 – update url to address nested blob URL stack overflow
+````
+
 ## ui v0.0.31（2026-09-19）
 
 <https://github.com/zensical/ui/releases/tag/v0.0.31>
@@ -621,4 +692,49 @@ This version fixes freezes when using instant previews on pages with many links 
 - fb8c5a9 __ui__, __modern__ – keep code scrollbars below the floating table of contents (#301)
 - 8a03f25 __ui__, __classic__, __modern__, __scripts__ – indicate overflowing navigation tabs (#295)
 - ed594fb __ui__, __scripts__ – preserve scroll position when selecting code lines (#300)
+````
+
+## ui v0.0.43（2026-11-19）
+
+<https://github.com/zensical/ui/releases/tag/v0.0.43>
+
+````markdown
+## Summary
+
+This version adds assets for the `git-revision-date-localized` plugin, updates dependencies and icons, and makes thin scrollbars consistent across navigation and search. It also adds RSS feed discovery links and fixes Windows path normalization in build manifests.
+
+## Changelog
+
+### Features
+
+- 8a70650 __ui__ – update dependencies and add new icons
+- 6e53957 __ui__, __scripts__, __templates__, __tools__ – add assets for git-revision-date-localized plugin
+
+### Bug fixes
+
+- f9072e0 __ui__, __modern__, __scripts__ – use consistent thin scrollbars in navigation and search (#320)
+- f9d550e __tools__ – normalize all backslashes in build manifest paths
+- aa2a202 __ui__, __templates__ – add alternate links for rss feeds (#314)
+````
+
+## ui v0.0.44（2026-11-27）
+
+<https://github.com/zensical/ui/releases/tag/v0.0.44>
+
+````markdown
+## Summary
+
+This version improves search breadcrumb contrast, adds a name attribute to the search input, and prevents oversized page action icons in Firefox Reader View while preserving accessible labels. It also updates dependencies and adds 35 new icons.
+
+## Changelog
+
+### Features
+
+- 90d4f9c __ui__ – update dependencies and add new icons
+
+### Bug fixes
+
+- bd35047 __ui__, __scripts__ – improve search breadcrumb contrast (#325)
+- 2dde16d __ui__, __scripts__ – add name attribute to search input (#324)
+- 85cdd59 __ui__, __templates__ – hide page action icons from reader view (#326)
 ````

@@ -27,7 +27,7 @@ description: "维护板块：skill 和 Agent 能力背后的事，分两部分�
 
 - [盘问我（grilling）](skills/grilling.md) —— 吸纳自 mattpocock/skills，钉在 95249b0，正文逐段中译
 - [带文档盘问（grill-with-docs）](skills/grill-with-docs.md) —— 吸纳自 mattpocock/skills，钉在 49dd158，连同依赖的 domain-modeling 一起中译；domain-modeling 放进目录当子 skill，加了往 `CLAUDE.md` / `AGENTS.md` 留指针的一步
-- [初始化项目（init-project）](skills/init-project.md) —— 吸纳自 multica-ai/andrej-karpathy-skills，钉在 2c60614，中译后改成让 AI 写进 `CLAUDE.md` / `AGENTS.md` 的形态；EXAMPLES.md 等其余文件跳过
+- [编码守则（coding-rules）](skills/coding-rules.md) —— 吸纳自 multica-ai/andrej-karpathy-skills，钉在 2c60614，中译后改成让 AI 写进 `CLAUDE.md` / `AGENTS.md` 的形态；EXAMPLES.md 等其余文件跳过
 - [从图反推 prompt（get-prompt-from-image）](skills/get-prompt-from-image.md) —— 吸纳自 wuyoscar/GPT-Image2-Skill，原作者 LunarXuan，钉在 05cb113，全文中译；图片提示词反推的完整版
 - [七维拆解](skills/seven-dimensions.md) —— 整理自 linux.do 帖子《图片提示词反推》，原文和配图存档在 skill 目录的 `assets/`；图片提示词反推的简化版
 - [整理视频为笔记（video-note）](skills/video-note.md) —— 吸纳自 Rimagination/bili-note，钉在 08fe812；2026-10-17 改名，拆成下载、分析、输出三段，前两段并进 agent-io，本 skill 只留证据索引、篇幅预算和打分
@@ -86,7 +86,7 @@ Gallery 里别人的成品从哪来、收的时候改了什么、上游更新了
 
 这个 wiki 自己依赖的东西跟到哪个版本、新版本升不升级。本站怎么搭起来的见[wiki 介绍](../projects/wiki/index.md)。
 
-- [Zensical 升级评估](zensical-upgrade/index.md) —— Zensical 钉在 0.0.62、最新 0.1.1：实测只差模板层，description 修好 9 页；官方 llmstxt 能出相对链接，但填空、分支、frontmatter、iframe 全丢，体积涨 68%；升级步骤
+- [Zensical 升级评估](zensical-upgrade/index.md) —— Zensical 钉在 0.0.62、最新 0.1.4：实测到 0.1.1 只差模板层；官方 llmstxt 只出转换版，填空、分支、frontmatter、iframe 全丢，0.1.2 的 preprocess 也补不回源文件；升级步骤
 
 ## 实测用的示例 { #fixtures }
 

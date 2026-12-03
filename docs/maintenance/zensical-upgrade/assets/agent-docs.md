@@ -1,4 +1,4 @@
-<!-- 存档：Zensical 官方对「给 AI 发 Markdown」的表态，2026-10-28 抓取，只留升级评估引到的部分。issue #859：https://github.com/zensical/zensical/issues/859 ；路线图：https://zensical.org/roadmap/ 。原文放在代码块里，不渲染。 -->
+<!-- 存档：Zensical 官方对「给 AI 发 Markdown」的表态，2026-10-28 抓取，issue #1151 2026-12-02 补抓，只留升级评估引到的部分。issue #859：https://github.com/zensical/zensical/issues/859 ；issue #1151：https://github.com/zensical/zensical/issues/1151 ；路线图：https://zensical.org/roadmap/ 。原文放在代码块里，不渲染。 -->
 
 # Zensical 官方对给 AI 发 Markdown 的表态（存档）
 
@@ -21,6 +21,31 @@ Sure. Understood. We'll provide it once we work on this topic, [but as mentioned
 ````
 
 回复里链的提案 ZAP-009 已经下线，地址跳转到路线图。
+
+## issue #1151：Allow export-only HTML preprocessing for llmstxt
+
+<https://github.com/zensical/zensical/issues/1151>，2026-11-12 提，2026-11-17 随 0.1.2 发布后关闭。提出者要的是只改导出、不改网页的 HTML 预处理；下面是维护者 pawamoy 的两条回复。
+
+<https://github.com/zensical/zensical/issues/1151#issuecomment-6822928505>（2026-11-12）
+
+````markdown
+Thanks for the request @spike-rabbit. We can consider adding support for the `preprocess` configuration item. There would be a difference though: we would pass it HTML as text directly. We cannot make Zensical depend on BeautifulSoup4, like the mkdocs-llmstxt plugin did. This means you'll have to:
+
+- depend on BeautifulSoup4 yourself (or any other library you'd now prefer to use)
+- update your preprocess function to load the HTML string as soup
+
+Would that work for you?
+````
+
+<https://github.com/zensical/zensical/issues/1151#issuecomment-6824896903>（2026-11-12）
+
+````markdown
+Thanks!
+
+Since our llms.txt implementation is a MkDocs plugin replacement, we'll only improve compatibility here (preprocess hook that receives the HTML for whole pages), but you can of course tell us more about your use case in Spark 🙂
+
+I'll move forward with the PR linked above.
+````
 
 ## 路线图（节选）
 

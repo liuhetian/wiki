@@ -159,7 +159,6 @@ plugins:
         skills/wiki-guide/skill/reference/absorb.md: skills/collect/skill.md#principles
         skills/wiki-guide/trim-ai-knowledge.md: skills/wiki-guide/trim.md
         # 2026-10-16 CLAUDE.md 初始化模板删除，Karpathy 四条原则改为整页中译吸纳成「初始化项目」
-        skills/collab/claude-md-template/index.md: skills/init-project.md
         # 2026-10-16 带文档盘问改为整页中译重新吸纳：来源进维护目录，domain-modeling 的两份格式挪进 reference/
         skills/collab/grill-with-docs/MIRROR.md: maintenance/skills/grill-with-docs.md
         skills/collab/grill-with-docs/domain-modeling/SKILL.md: skills/grill-with-docs/domain-modeling/index.md
@@ -234,7 +233,6 @@ plugins:
         posts/ai-assistant/maintenance/skills/get-prompt-from-image.md: maintenance/skills/get-prompt-from-image.md
         posts/ai-assistant/maintenance/skills/grill-with-docs.md: maintenance/skills/grill-with-docs.md
         posts/ai-assistant/maintenance/skills/grilling.md: maintenance/skills/grilling.md
-        posts/ai-assistant/maintenance/skills/init-project.md: maintenance/skills/init-project.md
         posts/ai-assistant/maintenance/skills/seven-dimensions.md: maintenance/skills/seven-dimensions.md
         posts/ai-assistant/maintenance/transcribe.md: maintenance/transcribe.md
         posts/ai-assistant/maintenance/tts.md: maintenance/tts.md
@@ -354,7 +352,6 @@ plugins:
         skills/collab/chat-prompts/scope-lock.md: skills/chat-prompts/scope-lock.md
         skills/collab/chat-prompts/seek-truth.md: skills/chat-prompts/seek-truth.md
         skills/collab/chat-prompts/socratic.md: skills/chat-prompts/socratic.md
-        skills/collab/chat-prompts/ste-plain.md: skills/chat-prompts/ste-plain.md
         skills/collab/chat-prompts/steelman.md: skills/chat-prompts/steelman.md
         skills/collab/chat-prompts/talent-miner.md: skills/chat-prompts/talent-miner.md
         skills/collab/grill-with-docs/domain-modeling/index.md: skills/grill-with-docs/domain-modeling/index.md
@@ -369,7 +366,6 @@ plugins:
         skills/collab/image-prompt-reverse/index.md: skills/image-prompt-reverse/index.md
         skills/collab/image-prompt-reverse/seven-dimensions/assets/linux-do-2729491/post.md: skills/image-prompt-reverse/seven-dimensions/assets/linux-do-2729491/post.md
         skills/collab/image-prompt-reverse/seven-dimensions/index.md: skills/image-prompt-reverse/seven-dimensions/index.md
-        skills/collab/init-project.md: skills/init-project.md
         # 2026-10-23 ppt-master 的风格目录按分组拆页，入口放进目录的 index.md；版型页挪进 deck-image-types/ 后网页地址不变，不用跳转
         gallery/images/ppt-master/gallery-deck-visual-styles.md: gallery/images/ppt-master/index.md#visual-styles
         gallery/images/ppt-master/gallery-deck-renderings.md: gallery/images/ppt-master/index.md#renderings
@@ -433,10 +429,13 @@ nav:
       - posts/index.md
       - 产品开发:
           - 预测项目闭环: posts/prediction-loop.md
+          - 新建一个项目: posts/new-project.md
           - AI 时代的产品经理: posts/ai-pm.md
           - 超级轻量的自用AI编程Harness框架:
               - posts/ai-code-skeleton/index.md
           - 上线前的三层验收: posts/release-acceptance.md
+      - 行业观察:
+          - AI 陪伴应用 iOS 下架观察: posts/ai-companion-ios-delisting.md
       - Agent 架构:
           - Super-agent: posts/super-agent.md
       - 部署与平台:
@@ -559,6 +558,8 @@ nav:
               - 跑和记: projects/openai-evals/record.md
           - DeepSeek 视频问答:
               - projects/deepseek-video-rag/index.md
+          - Prompt Optimizer:
+              - projects/prompt-optimizer/index.md
           - AI 助手:
               - projects/ai-assistant/index.md
               - 新机器配开发环境: projects/ai-assistant/dev-env.md
@@ -1051,7 +1052,6 @@ nav:
                   - 底本·为徐敬业讨武曌檄: skills/writing/xi-wen/references/originals/为徐敬业讨武曌檄.md
                   - 底本·谕中原檄: skills/writing/xi-wen/references/originals/谕中原檄.md
                   - 底本·讨粤匪檄: skills/writing/xi-wen/references/originals/讨粤匪檄.md
-          - 初始化项目: skills/init-project.md
           - 盘问我: skills/grilling.md
           - 带文档盘问:
               - skills/grill-with-docs/index.md
@@ -1081,12 +1081,14 @@ nav:
                   - 毒舌审稿: skills/chat-prompts/critic.md
                   - 架构先知: skills/chat-prompts/architect.md
                   - 范围铁闸: skills/chat-prompts/scope-lock.md
-                  - 说人话（80% STE）: skills/chat-prompts/ste-plain.md
               - 职业与人生:
                   - 深度天赋挖掘机: skills/chat-prompts/talent-miner.md
                   - 人生设计师: skills/chat-prompts/life-designer.md
               - 指挥 Agent 的短句: skills/chat-prompts/agent-lines.md
       - 写代码:
+          - 新建项目:
+              - skills/new-project/index.md
+              - 编码守则: skills/new-project/coding-rules.md
           - 使用 wiki 管理项目开发:
               - skills/subwiki/index.md
               - 从已有项目整理文档: skills/subwiki/from-existing.md
@@ -1219,7 +1221,6 @@ nav:
               - 从想法到概念: skills/hairline/reference/concepts.md
               - 看样: skills/hairline/reference/look.md
               - 从现成的 SVG 起: skills/hairline/reference/source.md
-          - 让布局说话: skills/ui-no-labels.md
       - 演示文稿:
           - PPT Master:
               - skills/ppt-master/index.md
@@ -1479,7 +1480,7 @@ nav:
           - Skill 吸纳:
               - 盘问我: maintenance/skills/grilling.md
               - 带文档盘问: maintenance/skills/grill-with-docs.md
-              - 初始化项目: maintenance/skills/init-project.md
+              - 编码守则: maintenance/skills/coding-rules.md
               - 从图反推 prompt: maintenance/skills/get-prompt-from-image.md
               - 七维拆解: maintenance/skills/seven-dimensions.md
               - 对话提示词: maintenance/skills/chat-prompts.md

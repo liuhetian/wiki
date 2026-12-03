@@ -9,10 +9,15 @@ copy_source: true
 
 ## 产品开发
 
+- [新建一个项目](new-project.md) —— 新建项目时人先写什么：README 只放标题、背景和初步探索后定下的几条决策，写给人读；之后让 AI 照 README 推荐 harness、常驻 prompt 和 skill，人来定；选了 docs 的，细则、命令、现状都进 docs
 - [预测项目闭环：把「写完就扔」的脚本养成能被 AI 运维的系统](prediction-loop.md) —— 留痕、回填、离线迭代，让预测项目长期可信
 - [AI 时代的产品经理：从点子到提测的完整复盘](ai-pm.md) —— 算法岗顶上 PM 缺位的一个月：五步框架、两条回边，和用卡片汇报谈判性进展
 - [超级轻量的自用AI编程Harness框架](ai-code-skeleton/index.md) —— 骨架的正逆两个方向风险相反：正向你信它（它定义未来），逆向你查它（它转述现在）
 - [自己想用例一定漏：AI 项目验收的三层测试集](release-acceptance.md) —— 黄金用例保下限、evals 保变更不退化、线上差评回灌保覆盖面增长
+
+## 行业观察
+
+- [AI陪伴大变天：收入前十被下架5款！iOS这波整改谁是赢家？](ai-companion-ios-delisting.md) —— 游戏新知 2026 年 11 月报道存档，记录五款头部 AI 陪伴应用在主要 iOS 市场下架，以及 Emochi、Heyyyy 的短期增长
 
 ## Agent 架构
 
