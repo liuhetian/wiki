@@ -1452,6 +1452,12 @@ nav:
                       - Sora 对话图文提示词: skills/video-gen/novel-to-comic-drama/image-video-prompt/sora-dialogue.md
                       - Sora 动画图文提示词: skills/video-gen/novel-to-comic-drama/image-video-prompt/sora-animation.md
                       - Wan2.2 图文提示词: skills/video-gen/novel-to-comic-drama/image-video-prompt/wan.md
+          - 视线跟随网页:
+              - skills/video-gaze-follow/index.md
+              - 环转视频提示词: skills/video-gaze-follow/reference/video.md
+              - 参考图制作: skills/video-gaze-follow/reference/image.md
+              - 处理工作台的反馈: skills/video-gaze-follow/reference/feedback.md
+              - 抠图: skills/video-gaze-follow/reference/matting.md
       - 建站与部署:
           - 使用 EdgeOne:
               - skills/edgeone/index.md
@@ -1511,6 +1517,7 @@ nav:
               - HyperFrames: maintenance/skills/hyperframes.md
               - Vibe 知识短片: maintenance/skills/vibe-knowledge-film.md
               - Hairline 等距线稿图: maintenance/skills/hairline.md
+              - 视线跟随网页: maintenance/skills/video-gaze-follow.md
           - 实测用的示例:
               - 测试skill:
                   - maintenance/mock-bundle/index.md
