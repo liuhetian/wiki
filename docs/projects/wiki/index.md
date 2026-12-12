@@ -779,4 +779,18 @@ Zensical 本身跟到哪个版本、新版本升不升级，记在维护的[Zens
 
     Zensical 0.0.58 起支持 `awesome-nav`，每个目录放一个 `.nav.yml` 管自己那段导航，本站是 0.0.62。实测两件事：把 `mkdocs.yml` 的 nav 原样挪进 `docs/.nav.yml` 并开插件，全站 1388 页的产物逐字节相同，只多出 `.nav.yml` 自己被拷进 `site/`；根 nav 里写一行目录名，子目录的 `.nav.yml` 能接管标题和顺序。不用的理由：插件一开就报「`nav` 被生成的导航替换」，不能和 `mkdocs.yml` 的手写 nav 混用，要用就得整份挪，check-links 的 nav 注册检查、写作流程第 3 步都要跟着改；子 wiki 不会多到手动注册成为负担。配置没有改动。
 
+### 2026-12-10 · 复制按钮在手机上能用了 {: data-kind="前端" }
+
+**问题**：手机上点复制按钮没反应，电脑上正常。
+
+**方案**：点下去当下就交出剪贴板条目，内容取完源文件再补；失败时按钮换成叉号。
+
+> 本仓库的复制按钮,手机上点了没反应,电脑上复制成功,帮我检查一下原因
+
+??? note "改了哪里"
+
+    `vendor/md-copy.js` 原来先 `await fetch` 取源文件、改写完才 `navigator.clipboard.writeText`。iOS 上的浏览器（都是 WebKit，微信里的也是）只认点击当下发起的剪贴板写入，等网络请求回来已经过了这一刻，写入被拒；电脑上的 Chrome 只看页面有没有焦点，所以不出事。现在点击的同步阶段就调用 `clipboard.write([new ClipboardItem({"text/plain": Promise})])`，Promise 里才去取文件、改写，兑现后浏览器补上内容；没有 `ClipboardItem` 的浏览器退回原来的取完再 `writeText`。「没反应」的另一半：失败原因原来只写进按钮的 `title`，手机没有悬停看不到，现在失败时按钮换成叉号 1.5 秒，原因同时打到控制台；取文件、改写出的错优先于剪贴板报的笼统拒绝。
+
+详见[复制本页 Markdown 源](md-copy.md#rewrite)。
+
 </div>

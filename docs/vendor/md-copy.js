@@ -29,6 +29,7 @@
   const SVG = d => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
   const ICON_COPY = SVG("M19 21H8V7h11m0-2H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2m-3-4H4a2 2 0 0 0-2 2v14h2V3h12V1Z");
   const ICON_DONE = SVG("M21 7 9 19l-5.5-5.5 1.41-1.41L9 16.17 19.59 5.59 21 7Z");
+  const ICON_FAIL = SVG("M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z");
   const KEEP = /^(?:[a-z][a-z0-9+.-]*:|#|\/\/|<)/i;        // 已带协议、页内锚点、协议相对、<…> 包着的：不动
   const SNIPPET = /^(\s*)--8<--\s+(["'])(.+?)\2\s*$/;
   const NO_COPY = /^\s*<div\b[^>]*\bclass="[^"]*\bzx-no-copy\b/;
@@ -232,8 +233,17 @@
       : text;
   }
 
-  async function writeClipboard(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  // 收的是还在取、还在改写的文字（Promise），必须在点击的同步阶段调用：iOS 的 WebKit 只认点击当下发起的写入，
+  // 等取完源文件再 writeText 就过了这一刻，被拒。所以先交出剪贴板条目，内容等 Promise 兑现后补上
+  async function writeClipboard(pending) {
+    if (navigator.clipboard && window.isSecureContext) {
+      if (window.ClipboardItem)
+        return navigator.clipboard.write([new ClipboardItem({
+          "text/plain": pending.then(t => new Blob([t], { type: "text/plain" })),
+        })]);
+      return navigator.clipboard.writeText(await pending);
+    }
+    const text = await pending;
     const ta = document.createElement("textarea");           // 非 https 的预览站没有 clipboard API
     ta.value = text;
     ta.style.cssText = "position:fixed;opacity:0";
@@ -266,16 +276,22 @@
         missing.reportValidity();
         return;
       }
-      try {
+      const pending = (async () => {
         const r = await fetch(fetchUrl);
         if (!r.ok) throw new Error(`取源文件失败：${r.status}`);
         if ((r.headers.get("content-type") || "").includes("text/html"))  // zensical serve 把 /x.md 路由到网页 /x/
           throw new Error("取到的是网页不是源文件：本地预览要先把 .md 镜像进 site/");
-        await writeClipboard(await build(await r.text(), base, fields));
+        return build(await r.text(), base, fields);
+      })();
+      try {
+        await writeClipboard(pending);                      // 这一句之前不能有 await，见 writeClipboard
         btn.innerHTML = ICON_DONE;
         btn.title = "已复制";
       } catch (e) {
-        btn.title = "复制失败：" + e.message;
+        const cause = await pending.then(() => e, err => err);  // 取文件、改写出的错比剪贴板报的笼统拒绝更说明问题
+        console.error("复制本页 Markdown 源失败", cause);
+        btn.innerHTML = ICON_FAIL;                          // 手机上没有悬停，title 看不到，失败要换图标
+        btn.title = "复制失败：" + cause.message;
       }
       setTimeout(() => { btn.innerHTML = ICON_COPY; btn.title = "复制本页 Markdown 源"; }, 1500);
     });

@@ -78,7 +78,7 @@ const abs = (target, base) => (!target || KEEP.test(target) ? target : new URL(t
 - **去掉 HTML 注释**：网页上本来不显示，对话框里也不要，整行、行尾、跨行的都去；代码块和行内代码里举例写的注释不动。删完留下的连续空行并成一行
 - **填空换成填的值**：正文里的 `<input>`、`<textarea>`、`<select>` 是给读者填的空，复制时标签换成填的值，空着的写成【placeholder】；值在链接改写之后才嵌进去，填的内容不会被当成链接改写。写法见[自研组件 · 填空](../../skills/wiki-guide/reference/components.md#fill)
 - **打码跟着解锁走**：这个标签页解锁过，`` `age:…` `` 换成明文、```` ```age ```` 块换成普通代码块；没解锁写成【已加密】，解锁了还解不开写成【解不开】。几百字的密文贴给 AI 只占上下文，它手里没钥匙也解不开；解锁过的，网页上看到的就是明文，复制出来跟看到的一致。解密借 `age-init.js` 的 `WikiAge.open`，用的是解锁时记下的私钥，见[打码](age-mosaic.md#design)
-- **写剪贴板**：https 下用 `navigator.clipboard`；本地 http 预览没有这个接口，退回隐藏 textarea 加 `execCommand("copy")`
+- **写剪贴板**：https 下用 `navigator.clipboard.write`，点下去当下就交出一个 `ClipboardItem`，内容是还在取源文件、还在改写的 Promise，兑现后补上。iOS 上的浏览器（都是 WebKit）只认点击当下发起的写入，等 `fetch` 回来再 `writeText` 已经过了这一刻，会被拒；电脑上的 Chrome 不卡这一条，所以只有手机上失败。没有 `ClipboardItem` 的浏览器退回取完再 `writeText`；本地 http 预览没有 clipboard 接口，退回隐藏 textarea 加 `execCommand("copy")`。失败时按钮换成叉号，原因写在 `title` 和控制台 —— 手机没有悬停，光写 `title` 等于没反应
 
 ## 实现 { #impl }
 
