@@ -62,6 +62,8 @@ description: "三维模型 · 给一段描述或一张参考图，出一个三�
 
 测法见三维角色动画的[实测](3d-character-animation/index.md#tests)。
 
+写实角色也试了一次。看[桃夭的全身和面部三视图](3d-character-modeling/index.md) —— 用 Python 在 Blender 里生成曲面和发丝，从半身参考图补出全身，再对照同机位的素模和成片。
+
 ## 细分方向：一个新需求，一个方向 { #needs }
 
 ### 照一张图拼出形状：基本体与变形（primitives、deformation） { #procedural-modeling }

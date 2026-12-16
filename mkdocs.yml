@@ -461,6 +461,7 @@ nav:
               - 二维角色生成:
                   - posts/domains/2d-character-generation/index.md
               - 三维生成: posts/domains/3d-generation.md
+              - 3D 角色建模实测 · 桃夭: posts/domains/3d-character-modeling/index.md
           - 内容变换:
               - 图像编辑: posts/domains/image-editing.md
               - 音频处理: posts/domains/audio-processing.md

@@ -73,6 +73,7 @@ copy_source: true
 - [文本生成（text generation）](text-generation.md) —— 文本 · 给一个要求，出一段文字。还没写，先占着
 - [二维角色生成（2D character generation）](2d-character-generation/index.md) —— 二维角色素材 · 给一段描述或一张参考图，出一套能动的二维角色素材；拆件绑定、矢量代码、逐帧画三条路线并排比，AI 做的 Spine 橘猫、照教程核对的大肥鱼 Live2D、一句话写出的 SVG 鹈鹕各看一条；拆层补画、绑定、变体各是一个方向
 - [三维生成（3D generation）](3d-generation.md) —— 三维模型 · 给一段描述或一张参考图，出一个三维模型；建模软件手工建、代码拼、AI 生成三条路线并排比，本站实测代码拼：小橘猫、绵羊、树、整片牧场和修路小镇各花多少；照图拼形状、不用贴图上花纹、一群各不相同各是一个方向，让模型能动的绑定与蒙皮是后处理
+    - [3D 角色建模实测 · 桃夭](3d-character-modeling/index.md) —— 从一张半身图和一张面部三视图出发，用 Blender 建出静态全身角色。对照原图、素模和成片，看五官、发饰与衣裙在不同角度下的效果
 
 ### 内容变换 { #transformation }
 
