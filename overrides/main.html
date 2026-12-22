@@ -20,6 +20,12 @@
   <meta name="api-base"> 并引入 live.js，把正文里的 {{ api("…").字段 }} 换成接口当前的返回值。
   live.js 的真身在 skills/subwiki/scripts/，和发给子项目的是同一份。
 
+  第五件事：入口的 frontmatter 写了 install（npx 安装入口）或 bundle（整包）的，标题下面用引用块放复制安装命令的按钮
+  （点击由 vendor/md-copy.js 处理，悬停看全文）。
+  整包里的入口叫 index.md，客户端只认 SKILL.md，解压后补一个同目录的软链；用软链不改名，子页链回 index.md 才不断。
+  Claude Code 不读 .agents/skills（2.1.355 实测），再从 .claude/skills 软链过去。
+  这是从网站取 skill 的方式，不是 skill 的内容，所以由模板显示，不写进正文。
+
   源文件地址取自 page.edit_url：mkdocs.yml 把 edit_uri 设成站点根，它就等于「站点根 + 源文件路径」，
   普通文章是 /x.md、目录首页是 /x/index.md，模板里分不出来的事交给它。vendor/md-copy.js 的复制按钮也读这一行。
 #}
@@ -41,6 +47,30 @@
     <style>
       .md-typeset .language-text > pre > code { white-space: pre-wrap; word-break: break-word; padding-right: 2.6em; }
     </style>
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  {% if page and page.meta and (page.meta.install or page.meta.bundle) %}
+    {% set body %}{{ super() }}{% endset %}
+    {% set get %}
+      <blockquote class="zx-get">
+        <p>装到当前项目：
+        {% if page.meta.install %}
+          {% set cmd = "npx skills add liuhetian/wiki --skill " ~ page.meta.install ~ " -a claude-code" %}
+          <button type="button" data-copy="{{ cmd }}" title="{{ cmd }}">复制 npx 命令</button>
+        {% endif %}
+        {% if page.meta.bundle %}
+          {% set name = page.meta.bundle | replace(".tar.gz", "") %}
+          {% set cmd %}mkdir -p .agents/skills .claude/skills && curl -fsSL {{ page.canonical_url }}{{ page.meta.bundle }} | tar xz -C .agents/skills && ln -sf index.md .agents/skills/{{ name }}/SKILL.md && ln -sfn ../../.agents/skills/{{ name }} .claude/skills/{{ name }}{% endset %}
+          <button type="button" data-copy="{{ cmd }}" title="{{ cmd }}">复制 curl 命令</button>
+        {% endif %}
+        </p>
+      </blockquote>
+    {% endset %}
+    {{ body | replace("</h1>", "</h1>" ~ get) | safe }}
+  {% else %}
+    {{ super() }}
   {% endif %}
 {% endblock %}
 

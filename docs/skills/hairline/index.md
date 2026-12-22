@@ -3,11 +3,12 @@ name: Hairline 等距线稿图
 description: "要给网页画一张会回应指针的等距线稿插图时用（产品页主图、空状态、文档配图；给一个想法，或一个现成的 SVG 图标、标志）：在 @lucasmarkes/hairline 的固定引擎上只写一个图形文件，守十条规则，构建、校验、拍八张图看样直到合格，交一个零依赖、双击就能打开的单文件 HTML"
 argument-hint: "[idea]"
 copy_source: true
+bundle: hairline.tar.gz
 ---
 
 # Hairline 等距线稿图
 
-网页上要一张会回应指针的小插图：一只托盘、一排柱子、一台机柜，用等距视角的单线条立体画成，指针移上去它就做出这个物件该有的反应。Hairline 是一套现成的这种图形，它的引擎和页面模板是固定的；你只写一个图形文件，十条规则卡住画法，再用脚本构建、校验、拍图看样，不合格就改，直到合格再交。如果要调用 2 次以上本 skill 中的脚本，直接将[本 skill](hairline.tar.gz)下载到本地。`build.mjs` 要读同目录的 `kernel.js` 和 `bench.html`，`look.mjs` 又要调 `build.mjs` 和 `validate.mjs`，单取一个脚本跑不起来。
+网页上要一张会回应指针的小插图：一只托盘、一排柱子、一台机柜，用等距视角的单线条立体画成，指针移上去它就做出这个物件该有的反应。Hairline 是一套现成的这种图形，它的引擎和页面模板是固定的；你只写一个图形文件，十条规则卡住画法，再用脚本构建、校验、拍图看样，不合格就改，直到合格再交。`build.mjs` 要读同目录的 `kernel.js` 和 `bench.html`，`look.mjs` 又要调 `build.mjs` 和 `validate.mjs`，单取一个脚本跑不起来。
 
 你要做的是一个 Hairline 风格的图形：等距线稿，用圆角实体、单一笔画搭成，会回应指针。交付物是一个 HTML 文件，什么都不用装。`@lucasmarkes/hairline` 包里的六个图形就是标准线；[examples/terrain.js](examples/terrain.js) 和 [examples/riffle.js](examples/riffle.js) 是其中两个，格式就是你要写的格式。
 

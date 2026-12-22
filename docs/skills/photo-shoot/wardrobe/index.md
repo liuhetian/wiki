@@ -76,4 +76,4 @@ python3 scripts/wardrobe_board.py select <工程目录> --ids 1,3 --theme-id THE
 - `prepare-grid` 打印的 prompt 直接拿去出图；`register-grid` 只把图登记进工程，自由布局下不叠编号
 - `select` 在地点都结构化时写 schema 3 的 `participant_looks`、`visual_lock.participant_outfits` 和 `location_lock`，并把主题的 `stage` 改成 `LOOKS_CONFIRMED`
 - `select` 是**整个重写**交接文件：原来的 `identity_map`、`styling_policy`、`share_card_policy`、`identity_reference_policy` 和每个人的发型妆容都不在新文件里。写完照上面的规矩重跑发型师和化妆师，把新的 `hairstyle_design`、`makeup_design` 补进 `visual_lock.participant_outfits`，再把这几项策略和身份映射照[交接文件](../requirements/reference/handoff-schema.md)补回去，不然出图时身份锁和分享文案的门槛都不生效
-- 这个脚本要 import 入口 `scripts/` 下的 `theme_workspace.py`，所以要整包用，见[写真拍摄企划](../index.md)开头
+- 这个脚本要 import 入口 `scripts/` 下的 `theme_workspace.py`，单取一个跑不起来

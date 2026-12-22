@@ -11,6 +11,8 @@
 //   - frontmatter 写了 copy_source: true 的，末尾加「本文源地址：…」和一句「链回这里就看上文，不要重复打开」：
 //     目录下有子页链回这个入口，AI 顺链接读到子页、再看到链回来的地址，认得出就是贴进来的这篇，不用再抓一遍；
 //     光给地址它未必想到要对号入座，所以把话说明白。该不该写由 check-links.py 算
+//   - frontmatter 写了 bundle: <目录名>.tar.gz 的，末尾加一句「要调用 2 次以上脚本就下整包」和整包地址：这是从网站取
+//     文件才有的事，不是 skill 的内容，所以不写在正文里，装到本地的那份就不会叫 AI 再下载一遍
 //   - 去掉 <div class="zx-no-copy" markdown> … </div> 整块：维护记录之类，网页上照常显示、读 .md 源的 AI
 //     也看得到，只是不进对话框；块里嵌套的 div 按层数配对，代码块里写的不算
 //   - <div data-when="名=值" markdown> … </div> 是分支：名为「名」的控件选了「值」才复制；只写「名」就是那个框
@@ -148,7 +150,9 @@
   async function build(source, base, fields) {
     let lines = source.split("\n");
     const fm = lines[0] === "---" ? lines.indexOf("---", 1) : -1;
-    const withSource = fm > 0 && lines.slice(1, fm).some(l => /^copy_source:\s*true\s*$/.test(l));
+    const head = fm > 0 ? lines.slice(1, fm) : [];
+    const withSource = head.some(l => /^copy_source:\s*true\s*$/.test(l));
+    const bundle = head.map(l => l.match(/^bundle:\s*(\S+)\s*$/)).find(Boolean);
     if (fm > 0) lines = lines.slice(fm + 1);                // 去掉 frontmatter
     let fence = null;                                       // { ch, len }：当前所在代码块的围栏
     const comment = { open: false };
@@ -228,9 +232,10 @@
     }
     const text = (await openAgeTokens(kept.join("\n")))   // 先解密文再嵌填的值，读者填的字不会被当成密文
       .replace(new RegExp(`${MARK}(\\d+)${MARK}`, "g"), (_, i) => fieldValue(fields[i]));
-    return withSource
-      ? `${text.trimEnd()}\n\n本文源地址：${base}\n上面就是这个地址的全文。之后读到的页面再链到这个地址（包括带 # 的小节链接），直接看上文对应的地方，不要重复打开。\n`
-      : text;
+    const tail = [];
+    if (bundle) tail.push(`如果要调用 2 次以上本 skill 中的脚本，直接将[本 skill](${abs(bundle[1], base)})下载到本地。`);
+    if (withSource) tail.push(`本文源地址：${base}\n上面就是这个地址的全文。之后读到的页面再链到这个地址（包括带 # 的小节链接），直接看上文对应的地方，不要重复打开。`);
+    return tail.length ? `${[text.trimEnd(), ...tail].join("\n\n")}\n` : text;
   }
 
   // 收的是还在取、还在改写的文字（Promise），必须在点击的同步阶段调用：iOS 的 WebKit 只认点击当下发起的写入，
@@ -296,6 +301,21 @@
       setTimeout(() => { btn.innerHTML = ICON_COPY; btn.title = "复制本页 Markdown 源"; }, 1500);
     });
     inner.prepend(btn);
+
+    // 标题下的安装命令（overrides/main.html 输出的 .zx-get）：点按钮复制 data-copy 里那一行
+    for (const b of inner.querySelectorAll(".zx-get button[data-copy]")) {
+      const label = b.textContent;
+      b.addEventListener("click", async () => {
+        try {
+          await writeClipboard(Promise.resolve(b.dataset.copy));
+          b.textContent = "已复制";
+        } catch (e) {
+          console.error("复制安装命令失败", e);
+          b.textContent = "复制失败";
+        }
+        setTimeout(() => { b.textContent = label; }, 1500);
+      });
+    }
 
     // 分支：条件不成立的挂上 zx-no-copy，网页上就是「不复制」的样子；打开页面算一次，之后每次填写再算
     const applyWhen = () => {

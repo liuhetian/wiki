@@ -100,7 +100,7 @@ python3 scripts/shot_board.py complete <工程目录> --brief <select 打印的 
 - `share_card.py` 只认 `deliverables/shot-boards/` 的直接上级，所以第一个参数是**主题目录**（`<工程目录>/themes/THEME-001`），不是工程目录；交接文件要求先编文案时，`prepare-grid` 在文案就绪或跳过之前不放行
 - `prepare-grid` 打印的 prompt 已经包含总身份锁、逐格重置和看清脸的要求，直接拿去出图；`register-grid` 只登记，自由布局下不叠编号
 - `select` 为每张写一份放大 brief（`deliverables/shot-detail-briefs/`），里面的 `render_prompt` 就是放大用的 prompt；`select` 打印的 brief 路径相对主题目录，原样传给 `complete`；放大图要先存进主题目录（比如它的 `images/shot-details/`），`complete` 才收
-- `shot_board.py` 要 import 入口 `scripts/` 下的 `theme_workspace.py`，所以要整包用，见[写真拍摄企划](../index.md)开头
+- `shot_board.py` 要 import 入口 `scripts/` 下的 `theme_workspace.py`，单取一个跑不起来
 
 ## reference { #reference }
 

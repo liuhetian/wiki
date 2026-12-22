@@ -5,7 +5,7 @@
 给人的策展层、不在 AI 链路上。所以一篇文章漏挂链接 = 对 AI 不存在，nav 里有它
 也没用。这个校验就是那道闸门，在 deploy.sh 构建前跑，不过就不许部署。
 
-八项检查：
+九项检查：
 
 1. 父级链接 —— 每篇 .md 必须被**某个祖先目录**的索引页用 markdown 链接直接指向。
    索引页指 index.md / SKILL.md 两种：SKILL.md 是上游主文件，照样承担链接责任。
@@ -51,6 +51,11 @@
    点开头的、__pycache__、.pyc 和包自己不算，软链按真身比，与打包命令的 --exclude 一致
    （命令见写作规范 · 整包下载）。
 
+9. 取用方式的标记 —— 入口旁边有整包，frontmatter 就要写 `bundle: <目录名>.tar.gz`，没有就不许写；
+   仓库根 skills/<名字>/ 是 npx 的安装入口，要有一个入口写 `install: <名字>`，反过来也一样。
+   复制按钮末尾那句指引读 bundle，网页标题下的安装命令读这两行，正文里不写。
+   有整包的入口还要有 `name`，不然装到本地后客户端会跳过它。
+
 豁免：文件顶部（前 5 行内）写 `<!-- link-check-ok: 理由 -->` 可跳过检查 1 和 3。
 理由写在文件里而不是脚本白名单里 —— 挪文件不会让豁免失效，读到那个文件的人也
 立刻知道为什么。注意：本 wiki 不给旧路径留存根页，旧网址靠 mkdocs.yml 的 redirects 兜，
@@ -84,6 +89,9 @@ NAV_ENTRY = re.compile(r"^\s*-\s+(?:[^:\n]*:\s+)?([^\s\"']+\.md)\s*$", re.M)
 INDEX_NAMES = ("index.md", "SKILL.md")
 # 检查 6 用：frontmatter 里的复制带源地址标记
 COPY_SOURCE = re.compile(r"^copy_source:\s*true\s*$", re.M)
+# 检查 9 用：整包和 npx 安装入口的标记
+BUNDLE = re.compile(r"^bundle:\s*(\S+)\s*$", re.M)
+INSTALL = re.compile(r"^install:\s*(\S+)\s*$", re.M)
 # 检查 7 用：--8<-- 引用行（代码块里也算，snippet 在代码块里照样展开）与源码存档的位置
 SNIPPET = re.compile(r"""^[ \t]*--8<--\s+(["'])(.+?)\1\s*$""", re.M)
 ARCHIVES = "projects/*/assets/*-src"
@@ -288,6 +296,24 @@ def main() -> int:
         if b.name == f"{b.parent.name}.tar.gz" and (diff := bundle_diff(b))
     ]
 
+    # 9. bundle、install 标记和实际的包、安装入口对得上
+    marks, installs = [], {p.parent.name for p in ROOT.glob("skills/*/SKILL.md")}
+    claimed = set()
+    for md in outgoing:
+        fm = frontmatter(md.read_text(encoding="utf-8"))
+        want = f"{md.parent.name}.tar.gz"
+        want = want if md.name in INDEX_NAMES and (md.parent / want).exists() else None
+        got = m.group(1) if (m := BUNDLE.search(fm)) else None
+        if got != want:
+            marks.append(f"{rel(md)}：" + (f"旁边有整包，要写 bundle: {want}" if want else f"没有这个包，删掉 bundle: {got}"))
+        if want and not re.search(r"^name:\s*\S", fm, re.M):
+            marks.append(f"{rel(md)}：有整包，要写 name")
+        if m := INSTALL.search(fm):
+            claimed.add(m.group(1))
+            if m.group(1) not in installs:
+                marks.append(f"{rel(md)}：仓库根没有 skills/{m.group(1)}/SKILL.md，删掉 install 或建安装入口")
+    marks += [f"skills/{n}/：没有入口写 install: {n}，网页上不显示安装命令" for n in sorted(installs - claimed)]
+
     orphans, unregistered, unresolved, dead_assets = [], [], [], {}
     for md in all_md:
         r = rel(md)
@@ -356,6 +382,11 @@ def main() -> int:
         stale,
         "重新打包，命令见 docs/skills/wiki-guide/reference/components.md 的「整包下载」",
     )
+    report(
+        "整包、安装入口的 frontmatter 标记对不上",
+        marks,
+        "写法见 docs/skills/wiki-guide/skill.md 的「带脚本的 skill」和「装到本地」",
+    )
     if dead_assets:
         print(f"\n✗ 引用了不存在的本地资源（{len(dead_assets)} 个文件）", file=sys.stderr)
         for md, targets in dead_assets.items():
@@ -369,7 +400,7 @@ def main() -> int:
 
     failed = (len(orphans) + len(unregistered) + len(dead_links)
               + len(unresolved) + len(dead_assets)
-              + len(missing_source) + len(extra_source) + len(uncited) + len(stale))
+              + len(missing_source) + len(extra_source) + len(uncited) + len(stale) + len(marks))
     checked = sum(1 for m in all_md if "assets" not in rel(m).parts)
     if failed:
         print(f"\n链路校验未通过：{failed} 处问题（检查了 {checked} 篇）", file=sys.stderr)

@@ -2,11 +2,12 @@
 name: 文档开发法
 description: "自己开发的项目要长期维护时用：文档写在项目的 docs/ 里，六个固定板块讲背景与现状、需求、运维、开发、时间线和待办，由 AI 跟着代码维护；AI 也要来用这个项目时，再由项目的服务把它挂成站点，人读 HTML、AI 读 .md；要在文档里嵌接口的实时数据、要把它收进本 wiki 的项目板块，各有一页可选"
 copy_source: true
+bundle: subwiki.tar.gz
 ---
 
 # 文档开发法
 
-自己开发的项目，文档写在仓库的 `docs/` 里、跟着代码一起维护；需要对外提供人机双读时，再由项目服务挂成 wiki 站点。活例：[牛牛便利贴](../../projects/clipboard/index.md)。如果要调用 2 次以上本 skill 中的脚本，直接将[本 skill](subwiki.tar.gz)下载到本地。
+自己开发的项目，文档写在仓库的 `docs/` 里、跟着代码一起维护；需要对外提供人机双读时，再由项目服务挂成 wiki 站点。活例：[牛牛便利贴](../../projects/clipboard/index.md)。
 
 ## 按需阅读
 

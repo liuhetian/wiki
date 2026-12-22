@@ -1006,3 +1006,20 @@
 .md-typeset [data-when].zx-no-copy { opacity: .5; }
 .md-typeset [data-when].zx-no-copy:hover,
 .md-typeset [data-when].zx-no-copy:focus-within { opacity: 1; }
+
+/* ================================================================
+   13. 安装命令 .zx-get（活例：skills/agent-io/ 标题下）
+   由 overrides/main.html 按 frontmatter 的 install、bundle 输出，不在正文里。样子就是引用块，字小一号；
+   命令太长不摊开，放两个描边小按钮，点击复制（vendor/md-copy.js）。
+   ================================================================ */
+.md-typeset .zx-get { margin: 0 0 1.4rem; font-size: .68rem; }
+.md-typeset .zx-get button {
+  margin: .15em .5em .15em 0;
+  padding: .2em .7em;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+.md-typeset .zx-get button:hover,
+.md-typeset .zx-get button:focus-visible { border-color: var(--ink); }

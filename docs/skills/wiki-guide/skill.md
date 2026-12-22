@@ -35,23 +35,24 @@ skill 本质是渐进式披露的文档。markdown 里写的相对链接，渲�
 
 ## 带脚本的 skill：远程为主，整包兜底 { #scripts }
 
-默认走网络请求：文档在网页上读，脚本用到哪个取哪个。skill 页面开头介绍那一段的末尾写这一句：
+默认走网络请求：文档在网页上读，脚本用到哪个取哪个。脚本多、互相引用的打一个[整包](reference/components.md#bundle)，入口的 frontmatter 写一行：
 
-```markdown
-如果要调用 2 次以上本 skill 中的脚本，直接将[本 skill](<目录名>.tar.gz)下载到本地。
+```yaml
+bundle: agent-io.tar.gz
 ```
 
-- **放在开头介绍段，不单独成节、不放进「用法」**：它是例外的指引，放进用法读起来像在引导人下载。要补一句为什么非整包不可（比如跑一次总入口就算调用多次），另起一句接在后面
-- **包怎么打、什么时候重打**，见[整包下载](reference/components.md#bundle)。Gallery 里不占 `index.md` 的单页打它的工程目录，比如[彩色手绘三维穿梭视频](../../gallery/video/collected/gallery-parallax-ink.md)，包里只有工程，页面照旧在网页上读
-- **整个 skill 都调用不到 2 次的不写**：脚本单文件、自包含，远程取一个就够，比如 agent-io 的 `pdf_read.py`
-- **调用一次也要整包的，在子 skill 里说一句**，链到上级的包，比如[数字数](../../maintenance/mock-bundle/count/index.md)页的 `所以调用一次也要整包：直接将[测试skill](../mock-bundle.tar.gz)下载到本地`
+- **怎么取文件不写进正文**：那是从网站用 skill 才有的事，不是 skill 的内容，装到本地的那份带着它，等于叫 AI 把手上的东西再下载一遍。复制按钮末尾那句「要调用 2 次以上脚本就下整包」和网页标题下的「复制 curl 命令」按钮都由这一行生成；AI 直接读 `.md` 源时看得到这一行
+- **入口要有 `name`**：装到本地后，不少客户端会跳过没有 `name` 的 skill
+- **依赖关系留在正文**：哪个脚本要 import 哪个文件、单取一个跑不跑得起来，是 skill 自己的事实，照写，比如[数字数](../../maintenance/mock-bundle/count/index.md)
+- **整个 skill 都调用不到 2 次、脚本又自包含的不打包**：远程取一个就够
+- **Gallery 里不占 `index.md` 的单页**给的是工程，照[整包下载](reference/components.md#bundle)在正文写一句，比如[彩色手绘三维穿梭视频](../../gallery/video/collected/gallery-parallax-ink.md)
 - **文档里只写相对路径**：链接相对当前文件，命令相对 skill 自己的目录，直接写 `python3 scripts/xxx.py`
 - **不用 `$SKILL` 这类 shell 变量**：Agent 每次执行命令都是新环境，上一条导出的变量下一条就没了。上游的 `<SKILL_DIR>` 占位照留，意思一样
 - 跨 skill 的链接在包外，整包用法下回网页读
 
 **别画蛇添足**：客户端 AI 自己会的，文档别再写一遍。
 
-- **不附下载命令**：下载、解压、放哪、要不要先清旧目录，客户端 AI 看到这一句自己会写
+- **不附下载命令**：下载、解压、放哪、要不要先清旧目录，客户端 AI 自己会写
 - **不讲根目录**：相对路径的基准就是文档自己的位置，这是 URL 和文件系统的默认语义；复制按钮还会把链接转成绝对地址。入口页再写一句「根目录是 `…/skills/x/`，相对路径拼上它」，等于另立一个基准，在抽象 skill 里和子 skill 的目录对不上。实测过：subagent 照这句把子 skill 的 `scripts/foo.py` 拼到父目录下，拿到 404
 
 活例：[测试skill](../../maintenance/mock-bundle/index.md)，专为这一节做的 mock，两个子 skill 互相引用，一个脚本跨目录 import 另一个。
@@ -61,8 +62,10 @@ skill 本质是渐进式披露的文档。markdown 里写的相对链接，渲�
 常用的 skill 整个装到本地，每次调用先跟网站比一下版本，有新版就给出更新命令。内容只从网站来，GitHub 仓库根的 `skills/<名字>/` 只放两个文件，给标准的安装命令用：
 
 ```bash
-npx skills add liuhetian/wiki --skill agent-io -a claude-code -g
+npx skills add liuhetian/wiki --skill agent-io -a claude-code
 ```
+
+装进当前项目的 `.claude/skills/`；`-a` 指定装给哪个 Agent。
 
 装完第一次调用时还没有内容，AI 照提示跑更新命令，把整包解压到同目录的 `<名字>/`。
 
@@ -80,10 +83,11 @@ npx skills add liuhetian/wiki --skill agent-io -a claude-code -g
     !`sh "${CLAUDE_SKILL_DIR}/wiki.sh" check # 使用前先检查更新：在本文件所在目录运行 sh wiki.sh check`
 
     - 检查结果提示有新版或还没下载，先运行给出的更新命令
-    - 正文在 [agent-io/index.md](agent-io/index.md)，更新完再读，照着执行。文档和脚本都用本地的，不用再下整包；指到本 skill 外面的链接，去 https://wiki.liuhetian.work/skills/agent-io/ 下按同样的相对路径读
+    - 正文在 [agent-io/index.md](agent-io/index.md)，更新完再读，照着执行。文档和脚本都用本地的；指到本 skill 外面的链接，去 https://wiki.liuhetian.work/skills/agent-io/ 下按同样的相对路径读
     ````
 
 - [`wiki.sh`](assets/wiki.sh) 只改开头的整包地址
+- `docs/` 里那份入口的 frontmatter 加一行 `install: <名字>`，网页标题下就多一个「复制 npx 命令」按钮，不写进正文
 
 几条容易弄错的：
 

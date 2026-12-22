@@ -15,7 +15,7 @@ description: "整理视频为笔记的维护记录：吸纳自 Rimagination/bili
     - 本地 ASR：`setup_qwen_asr_env.py`、`run_qwen_asr.py` 和 `extract_bilibili.py` 里 Qwen3-ASR、faster-whisper、openai-whisper、FunASR 四个后端；yt-dlp 和 B站 `playurl` 接口两条下载路线
 - **翻译之外的改动**：
     - `SKILL.md` 改名 `index.md`；`name` 改成「视频笔记」，`description` 由英文改写成什么时候用、做什么；开头补一段这个 skill 解决什么问题，页尾加维护记录的链接
-    - 正文原本就是中文，按新路线重排：PowerShell 命令改成 bash，`$env:USERPROFILE\.codex\skills\bili-note` 改成入口页一句话指向整包 `video-note.tar.gz`，调用不到 2 次就远程逐个取；命令一律写相对 skill 根的 `scripts/xxx.py`；「B站字幕注意事项」「B站图文注意事项」两节合成「各平台的坑」的 B站一节；Chrome / Edge 两条网页字幕的命令和 `--browser-target` 等参数删掉
+    - 正文原本就是中文，按新路线重排：PowerShell 命令改成 bash，`$env:USERPROFILE\.codex\skills\bili-note` 删掉，整包 `video-note.tar.gz` 由 frontmatter 的 `bundle` 标出；命令一律写相对 skill 根的 `scripts/xxx.py`；「B站字幕注意事项」「B站图文注意事项」两节合成「各平台的坑」的 B站一节；Chrome / Edge 两条网页字幕的命令和 `--browser-target` 等参数删掉
     - 加一条：预检显示没有公开字幕时直接转写，下载狗额度和转写费用事后报，不停下来问（2026-10-17 改；原先是和关键帧一起问用户）
     - 下载视频改走 [解析分享链接](../../skills/agent-io/reference/share-link/index.md)：`extract_bilibili.py` 按 `?p=N` 解析分P，核对直链里的 `cid`，解析失败重试 3 次；视频缓存在工作目录的 `video/`，转写和 `extract_video_keyframes.py` 共用，同一个分P只扣一次额度。关键帧脚本删掉 `--video-source`、`--cookies-from-browser`
     - 抽关键帧的 ffmpeg 把 `-ss` 挪到 `-i` 前面：上游从播放接口拿 480p，从片头解码到每个时间点还不算慢；下载狗给的是 1080p，50 分钟的课抽 12 帧要 21 分钟，改完 1.6 秒，画面逐像素一样

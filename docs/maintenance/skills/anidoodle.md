@@ -16,7 +16,7 @@ description: "anidoodle 代码手绘的维护记录：吸纳自 alexgreensh/anid
     - 仓库根 `assets/` 下 README 用的演示成品：一张横幅动图、四段演示动图、两段 mp4、8 段试听 mp3、图标和社交预览图，约 33MB[^demos]。用户定的：不收进 Gallery，skill 入口只放自带的风格总览图 `assets/styles.jpg`
     - `engine/tools/docs-check.mjs`：上游的文档 CI，检查 `SKILL.md` 不超过 150 行、description 不超过 50 token、6 份 README 里写的画风数和代码一致。这里没有 `SKILL.md` 和 README，跑起来必然失败
 - **翻译之外的改动**：
-    - `SKILL.md` 改名 `index.md`；`name` 照旧，`description` 改写成什么时候用、做什么；开头一段末尾加整包声明，补一句为什么要整包；正文前插入风格总览图；七条铁律前加一步：开作品项目时写进该项目的 `CLAUDE.md` / `AGENTS.md`；工具表删掉 `docs-check.mjs` 一行；命令代码块里的注释译成中文
+    - `SKILL.md` 改名 `index.md`；`name` 照旧，`description` 改写成什么时候用、做什么；开头一段末尾补一句为什么脚本不能单取；正文前插入风格总览图；七条铁律前加一步：开作品项目时写进该项目的 `CLAUDE.md` / `AGENTS.md`；工具表删掉 `docs-check.mjs` 一行；命令代码块里的注释译成中文
     - 6 个文件改名：`references/styles.md` 改 `references/style-guide.md`，因为它和目录 `references/styles/` 抢同一个网址；`references/styles/INDEX.md`、`references/music/README.md`、`references/music/theory/README.md`、`example/README.md`、`engine/tools/adapters/README.md` 都改 `index.md`。README 在 zensical 里本来就渲染成目录首页，但 check-links 只认 `index.md` 承担挂链
     - 上游正文用行内 code 写文档路径，改成相对当前文件的链接，链接文字保留上游写法（相对 skill 根），整包解压后照着读也对得上；指向 `.ts`、`.mjs`、`.json` 的路径仍是行内 code
     - 提到 `SKILL.md` 的地方改成链到入口页；GitHub 上风格总览图的地址改成本地 `assets/styles.jpg`；音源许可证里的外部网址挪进脚注

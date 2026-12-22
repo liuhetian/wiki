@@ -21,7 +21,7 @@ description: "Hairline 等距线稿图的维护记录：吸纳自 lucasmarkes/ha
     - 文件挪位：上游一个平目录，`.md` 进 `reference/`，脚本连同 `kernel.js`、`bench.html` 进 `scripts/`。脚本之间只按同目录找彼此和 `kernel.js`、`bench.html`，一起挪就不用改；脚本打印的提示里仍说 `look.md`、`source.md`，指的是 `reference/` 下同名的页
     - 命令里的 `<skill folder>/look.mjs` 改成 `<skill 目录>/scripts/look.mjs`，其他脚本同理；正文提到的文件名改成相对链接，`SKILL.md` 改成链到入口
     - 并进 adopt：第 0 步加「一次只做一个图形，给了几个先问先做哪个」「绝不让 SVG 本身动起来，也绝不描它的路径」；第 1 步加「出概念前先用一行说把图读成了什么、留下了哪些部件，用户纠正了就重读」；第 4 步交付清单加「图形来自别人的标志时，说明发不发布由对方定」
-    - 入口：`name` 改成「Hairline 等距线稿图」，`description` 改写成什么时候用、做什么，`argument-hint` 照留；开头补一段领域建模和整包声明，说明为什么单取一个脚本跑不起来；页尾加维护记录链接
+    - 入口：`name` 改成「Hairline 等距线稿图」，`description` 改写成什么时候用、做什么，`argument-hint` 照留；开头补一段领域建模，说明为什么单取一个脚本跑不起来；页尾加维护记录链接
     - 脚本、`kernel.js`、`bench.html`、两个示例一字没改：`validate.mjs` 会核 `kernel.js` 首行的 sha256，引擎改一个字就报错
 - **未实跑**：本机执行上游脚本被权限拦下，`build.mjs`、`validate.mjs`、`look.mjs` 都没在新目录结构下跑过；Gallery demo 没在浏览器里看过，效果由用户看
 

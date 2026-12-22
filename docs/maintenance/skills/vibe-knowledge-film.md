@@ -20,7 +20,7 @@ description: "Vibe 知识短片的维护记录：吸纳自 HeyChengC/vibe-knowle
     - `LICENSE`、`requirements.txt`、`.gitignore`，`engine/fonts/` 下 6 份 OFL 许可证文本
     - `examples/fold_C.gif`（17MB）、`examples/pigeon_B.gif`（30MB）不进 skill：只有 README 用它们，`SKILL.md` 和 reference 都没提。转成 mp4 放进粗讲页，见[下文](#explain)
 - **翻译之外的改动**（上游本来就是中文，正文没译）：
-    - 入口：`name` 照旧，`description` 改写成什么时候用、做什么；frontmatter 加 `copy_source: true`（`references/prompts.md` 链回入口）；开头一段补一句全片怎么画出来，第二段末尾加整包声明和为什么要整包；「流程」开头补一句依赖 —— Python 包和本机 Chrome、ffmpeg，上游写在 README；页尾加维护记录链接
+    - 入口：`name` 照旧，`description` 改写成什么时候用、做什么；frontmatter 加 `copy_source: true`（`references/prompts.md` 链回入口）；开头一段补一句全片怎么画出来，第二段末尾补一句脚本要用到整个 `engine/`；「流程」开头补一句依赖 —— Python 包和本机 Chrome、ffmpeg，上游写在 README；页尾加维护记录链接
     - 正文用行内 code 写的文档路径改成相对链接，链接文字保留上游写法：入口里的 `references/*.md`、`visualization.md`、`engine.md`、`examples/fold_old_vs_new.jpg`，文件表的 `examples/`；`references/` 之间互指的 `analysis.md`、`visual-grammar.md`、`visualization.md`、`worlds.md`，`engine.md` 里的 `examples/`、`visualization.md` 里的对照图；`prompts.md` 的 `SKILL.md` 改成链到入口页。指向目录、`.js`、`.py` 的路径仍是行内 code
     - `examples/README.md` 改名 `examples/index.md`，`fold_C` 的分镜表、对照图和 `references/visualization.md` 改成链接；`pigeon_B` 那段加一句「分镜表在 storyboard.md」并链过去 —— 上游没提这个文件，不加 check-links 挂不上它
     - 引擎、脚本、`film.js`、分镜表一字没改

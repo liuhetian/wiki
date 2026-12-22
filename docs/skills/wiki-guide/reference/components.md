@@ -80,7 +80,8 @@ description: "本 wiki 自研的写法和 mermaid 的坑：iframe 嵌交互单�
     ```
 
 - **包里是整个目录，只改一句 `.md` 也要重打**：漏打了 `check-links.py` 会报「整包过期」，拦住部署
-- **前半句写什么时候该下整包**：按场景写，读者的 AI 照它决定下不下；skill 的写法见[写 skill · 带脚本的 skill](../skill.md#scripts)
+- **前半句写什么时候该下整包**：按场景写，读者的 AI 照它决定下不下
+- **skill 的入口不写这一句**，只在 frontmatter 写 `bundle`，见[写 skill · 带脚本的 skill](../skill.md#scripts)
 - **不附下载命令，不逐个罗列文件**：下载、解压读者的 AI 自己会写；要全部文件的下整包，读源码的顺页面链到的那几篇取
 
 活例：[3D 像素幸存者](../../../gallery/games/terrace-survivors.md#tweak)。

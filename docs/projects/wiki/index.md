@@ -797,4 +797,24 @@ Zensical 本身跟到哪个版本、新版本升不升级，记在维护的[Zens
 
 详见[复制本页 Markdown 源](md-copy.md#rewrite)。
 
+### 2026-12-22 · 怎么取用 skill，由网页和复制按钮说，不写进正文 {: data-kind="前端 + 流水线" }
+
+**问题**：skill 正文里写着「直接将本 skill 下载到本地」，装到本地的那份也带着，等于叫 AI 把手上的东西再下载一遍。
+
+**方案**：正文删掉这句，frontmatter 写 `bundle`、`install`，复制按钮在末尾加上指引，网页标题下放复制安装命令的按钮。
+
+> 我发现一个问题, 如果要调用 2 次以上本 skill 中的脚本，直接将本 skill下载到本地。 这句话现在是不是不该写入skill, 它其实不是skill本身的内容,而是我们平台引入的问题,所以应该是复制按钮加上去?
+
+> 对于这种情况,用户是把skill保存到本地了是吗?
+
+> 最开始这一行只是比较版本号,而不是把index.md 重新下载下来看一遍,应该是一个很轻量的,返回最新版本 + 更新命令
+
+??? note "改了哪里"
+
+    10 个带整包的入口删掉那一句，脚本之间的依赖关系照留。`overrides/main.html` 覆盖 `content` 块，在标题下面用引用块放两个按钮，点一下复制安装命令（命令太长，先摊开过，当天收成按钮）：`install` 是 npx 那行，`bundle` 是一行 `curl … | tar xz`，装进 `.agents/skills/`，再给 `index.md` 补一个叫 `SKILL.md` 的软链，最后从 `.claude/skills/` 软链过去，因为 Claude Code 2.1.355 实测不读 `.agents/skills/`；`vendor/md-copy.js` 见到 `bundle` 就在复制结果末尾加那一句，地址是线上的；`scripts/check-links.py` 第 9 项核对两个标记和实际的包、安装入口。AI 直接读 `.md` 源时只看得到 frontmatter 那一行，提示比原来弱，是接受的代价。游戏和工程页的「下载整个工程」是给人看的内容，不动。
+
+    同一天加了 npx 安装：仓库根 `skills/agent-io/` 放 `SKILL.md` 和 `wiki.sh`，`npx skills add` 装上后，每次调用先发一个 HEAD 请求比整包的 `ETag`，有新版就给出上传日期和更新命令，不用标版本号。没选的做法：每次调用都从网站取正文，断网就用不了；让 npx 直接装完整内容，它克隆时跳过 LFS，图片和整包只剩指针文件。
+
+详见[写 skill · 装到本地](../../skills/wiki-guide/skill.md#local-install)。
+
 </div>
