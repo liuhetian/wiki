@@ -1,6 +1,6 @@
-<!-- 存档：GitHub Releases 原文，0.0.70、UI 0.0.37 及以前 2026-10-15 抓取，0.0.71–0.0.73、UI 0.0.38–0.0.40 2026-10-28 补抓，0.0.74、UI 0.0.41 2026-11-04 补抓，0.1.0–0.1.1、UI 0.0.42 2026-11-16 补抓，0.1.2–0.1.4、UI 0.0.43–0.0.44 2026-12-02 补抓。zensical：https://github.com/zensical/zensical/releases ；ui：https://github.com/zensical/ui/releases 。每个版本的正文原样放在代码块里，不渲染外链图片。 -->
+<!-- 存档：GitHub Releases 原文，0.0.70、UI 0.0.37 及以前 2026-10-15 抓取，0.0.71–0.0.73、UI 0.0.38–0.0.40 2026-10-28 补抓，0.0.74、UI 0.0.41 2026-11-04 补抓，0.1.0–0.1.1、UI 0.0.42 2026-11-16 补抓，0.1.2–0.1.4、UI 0.0.43–0.0.44 2026-12-02 补抓，0.1.5–0.1.7、UI 0.0.45–0.0.46 2026-12-22 补抓。zensical：https://github.com/zensical/zensical/releases ；ui：https://github.com/zensical/ui/releases 。每个版本的正文原样放在代码块里，不渲染外链图片。 -->
 
-# Zensical 0.0.63–0.1.4 与 UI 0.0.31–0.0.44 发布说明（存档）
+# Zensical 0.0.63–0.1.7 与 UI 0.0.31–0.0.46 发布说明（存档）
 
 ## zensical v0.0.63（2026-09-19）
 
@@ -442,6 +442,85 @@ This version fixes Git revision dates and edit links on Windows, corrects escape
 - 2a9ade1 – update url to address nested blob URL stack overflow
 ````
 
+## zensical v0.1.5（2026-12-02）
+
+<https://github.com/zensical/zensical/releases/tag/v0.1.5>
+
+````markdown
+## Summary
+
+This version adds support for the `git-authors` plugin and fixes file watching when editors replace files atomically, preventing false change reports and repeated rebuilds.
+
+## Changelog
+
+### Features
+
+- 6705775 __zensical__, __compat__ – support git-authors plugin
+
+### Bug fixes
+
+- 67d17f5 – skip security scans on master builds
+- 92841da __zensical-watch__ – refresh file IDs after atomic replacement to prevent misreported changes and rebuild loops (#1205)
+````
+
+## zensical v0.1.6（2026-12-08）
+
+<https://github.com/zensical/zensical/releases/tag/v0.1.6>
+
+````markdown
+## Summary
+
+This version brings relative navigation paths more closely in line with MkDocs and improves reporting of missing images, file discovery errors, and watcher failures. File watching now handles files disappearing during scans, and the git-authors plugin uses less memory. It also adds `git` and `pngquant` to the Docker image and updates the UI to 0.0.45.
+
+## Changelog
+
+### Bug fixes
+
+- 3dcf2f8 – update ui to v0.0.45
+- 4d8329d __zensical__, __compat__ – normalize relative paths in `nav` like MkDocs (#1217)
+- 9deb4b3 __zensical-watch__ – ignore files that disappear during watcher scans
+- 53b1564 __zensical__, __compat__ – report images that do not exist in the documentation (#1216)
+- 73de01d __zensical__, __zensical-watch__, __compat__ – propagate file discovery and watcher failures (#1209)
+- 2cd59ec __zensical__ – reduce memory used by the git-authors plugin (#1212)
+- 85f3464 __docker__ – add `git` and `pngquant` to `Dockerfile` (#1219)
+````
+
+## zensical v0.1.7（2026-12-17）
+
+<https://github.com/zensical/zensical/releases/tag/v0.1.7>
+
+````markdown
+## Summary
+
+This version adds a native replacement for [`mkdocs-jupyter`], bringing Jupyter notebooks to Zensical. Using your existing plugin configuration, you can publish notebooks alongside your Markdown documentation, including saved outputs, or execute them at build time. Code cells, execution prompts, tables, plots, equations and error messages integrate with both the `modern` and `classic` themes, including syntax highlighting, copy buttons and support for light and dark color schemes.
+
+We've also fixed explicit navigation links to blog posts, preserved `noscript` content during HTML minification, and resolved an issue that could prevent the preview server from restarting after configuration changes. The RSS plugin now generates excerpts from rendered page content and warns when shallow Git repositories may produce incorrect publication dates. The `git-authors` plugin now correctly handles Windows paths in `ignore_commits`.
+
+Finally, we've updated the [user interface] to [v0.0.46], improving keyboard accessibility for mobile navigation and search, and adding 19 new icons. Lucide gains 18 icons, including `table-dictionary`, `folder-box`, `shield-arrow-right-enter`, `user-question-mark`, `clock-x`, `big-wave`, `volcano` and `duck`.
+
+[`mkdocs-jupyter`]: https://github.com/danielfrg/mkdocs-jupyter
+[user interface]: https://github.com/zensical/ui
+[v0.0.46]: https://github.com/zensical/ui/releases/tag/v0.0.46
+
+## Changelog
+
+### Features
+
+- e0d3051 __compat__ – render Jupyter cells as native code blocks
+- 00c8a37 __zensical__, __compat__ – support jupyter plugin
+
+### Bug fixes
+
+- 6d847a1 – update ui to v0.0.46
+- 1e50ae6 – allow Docker releases with security scan findings
+- 075bd1a __zensical__, __compat__ – truncate rss description from rendered contents (#1245)
+- ed67cf4 __zensical__, __compat__ – release preview server port before restarting (#1247)
+- 55a4eaf __zensical__, __compat__ – warn about shallow repositories in rss plugin (#1246)
+- 915b316 __zensical__ – preserve `noscript` content during HTML minification (#1249)
+- 00ddf3e __zensical__, __compat__ – resolve explicit navigation links to blog posts (#1240)
+- c2925ec __zensical__, __compat__ – handle Windows paths in git-authors' `ignore_commits`
+````
+
 ## ui v0.0.31（2026-09-19）
 
 <https://github.com/zensical/ui/releases/tag/v0.0.31>
@@ -737,4 +816,55 @@ This version improves search breadcrumb contrast, adds a name attribute to the s
 - bd35047 __ui__, __scripts__ – improve search breadcrumb contrast (#325)
 - 2dde16d __ui__, __scripts__ – add name attribute to search input (#324)
 - 85cdd59 __ui__, __templates__ – hide page action icons from reader view (#326)
+````
+
+## ui v0.0.45（2026-12-08）
+
+<https://github.com/zensical/ui/releases/tag/v0.0.45>
+
+````markdown
+## Summary
+
+This version adds new icons and updates dependencies. Mermaid math labels now inherit text colors, code annotations stay above following content during transitions, and scrollbars for tables and display equations follow the theme.
+
+## Changelog
+
+### Features
+
+- 315ebfd __ui__ – update dependencies and add new icons
+
+### Bug fixes
+
+- fe598b2 __ui__, __scripts__ – inherit Mermaid math label colors (#336)
+- 635ef92 __ui__, __modern__ – keep code annotations above following content during transitions (#335)
+- d27636d __ui__, __classic__, __modern__ – theme scrollbars for tables and display equations (#334)
+````
+
+## ui v0.0.46（2026-12-17）
+
+<https://github.com/zensical/ui/releases/tag/v0.0.46>
+
+````markdown
+## Summary
+
+This version brings native styling for Jupyter notebooks to both the `modern` and  `classic` themes. Code cells blend seemlessly into the surrounding documentation, sharing the appearance and functionality of regular code blocks, including syntax highlighting and copy buttons. Execution prompts, cell tags, tables, plots, equations and error messages are styled consistently with the rest of the theme, with support for light and dark color schemes.
+
+We've also improved keyboard accessibility. The navigation drawer and search can now be opened using the keyboard, closed navigation drawers no longer receive focus, and pressing Escape closes the drawer and returns focus to its toggle button.
+
+This release adds 19 new icons. Lucide gains new icons for users and access control (`user-question-mark`, `user-round-question-mark`, `shield-arrow-right-enter`), data and organization (`table-dictionary`, `folder-box`), status indicators (`clock-x`, `circle-dollar-sign-off`, `circle-small-off`, `circles-small`), as well as `big-wave`, `duck`, `egg-crack`, `hammer-ball-peen`, `house-crack-ground`, `leather`, `trowel`, `volcano` and `wardrobe`. Simple Icons adds the Turbopack logo. The existing Mountain, Mountain Snow and Apache icons have also been updated.
+
+Finally, we've updated our build dependencies, including the upgrade to Sass 2, and addressed security advisories affecting `css-what`.
+
+## Changelog
+
+### Features
+
+- aeafd53 __ui__ – update dependencies and add new icons
+- 3a3f479 __ui__, __classic__, __modern__, __scripts__ – integrate Jupyter cells with native code blocks
+
+### Bug fixes
+
+- 13ce6e8 __ui__, __classic__, __modern__, __scripts__ – make mobile search button keyboard accessible
+- ead7c7b __ui__ – upgrade `css-what` to address security advisories
+- 3355737 __ui__, __classic__, __modern__, __scripts__ – prevent closed mobile navigation from receiving keyboard focus (#345)
 ````

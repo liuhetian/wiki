@@ -88,7 +88,7 @@ Gallery 里别人的成品从哪来、收的时候改了什么、上游更新了
 
 这个 wiki 自己依赖的东西跟到哪个版本、新版本升不升级。本站怎么搭起来的见[wiki 介绍](../projects/wiki/index.md)。
 
-- [Zensical 升级评估](zensical-upgrade/index.md) —— Zensical 钉在 0.0.62、最新 0.1.4：实测到 0.1.1 只差模板层；官方 llmstxt 只出转换版，填空、分支、frontmatter、iframe 全丢，0.1.2 的 preprocess 也补不回源文件；升级步骤
+- [Zensical 升级评估](zensical-upgrade/index.md) —— Zensical 2026-12-22 从 0.0.62 升到 0.1.7：0.0.62 带缓存构建会发出旧网页，还改错代码示例，实测 0.1.7 都修好；官方 llmstxt 只出转换版，填空、分支、frontmatter、iframe 全丢，preprocess 也补不回源文件；下次升级的步骤
 
 ## 实测用的示例 { #fixtures }
 

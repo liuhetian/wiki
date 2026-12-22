@@ -1,18 +1,18 @@
 ---
-description: "Zensical 钉在 0.0.62、最新 0.1.4：实测到 0.1.1 只差模板层；官方 llmstxt 只出转换版，填空、分支、frontmatter、iframe 全丢，0.1.2 的 preprocess 也补不回源文件；升级步骤"
+description: "Zensical 2026-12-22 从 0.0.62 升到 0.1.7：0.0.62 带缓存构建会发出旧网页，还改错代码示例，实测 0.1.7 都修好；官方 llmstxt 只出转换版，填空、分支、frontmatter、iframe 全丢，preprocess 也补不回源文件；下次升级的步骤"
 ---
 
-# Zensical 0.0.62 → 0.1.4：升不升级
+# Zensical 0.0.62 → 0.1.7：为什么升
 
-本站钉在 0.0.62（`uv.lock`），最新是 0.1.4（2026-11-27）。0.1.0 是 Zensical 发布满一年的里程碑版本，自身没有新功能，只有 6 条对齐 MkDocs 的兼容修复；官方从这一版起进入三个月 beta，之后计划转 stable。这篇把中间十七个版本和配套 UI 0.0.31–0.0.44 的改动逐条过一遍，按跟本站有没有关系分成两堆，再附 2026-11-16 用 0.1.1 构建正式站的实测（10-15 用 0.0.70 测过一次，结论一致）、2026-10-28 用 0.0.73 搭临时站测 privacy 插件、11-16 用 0.1.1 给全站开 llmstxt 的逐项对比，以及 12-02 按源码对 0.1.2 `preprocess` 的评估。0.1.2–0.1.4 只读了发布说明和源码，没构建过正式站。发布说明原文存档在 [assets/releases.md](assets/releases.md)。
+本站 2026-12-22 从 0.0.62 升到 0.1.7（`uv.lock`）。0.1.0 起官方进入三个月 beta，之后计划转 stable。这篇把中间二十个版本和配套 UI 0.0.31–0.0.46 的改动按跟本站有没有关系分成两堆，附[用 0.1.7 构建正式站的实测](#test-build)，以及 privacy、llmstxt 两个插件的单独评估。发布说明原文存档在 [assets/releases.md](assets/releases.md)。
 
-**事实层面：用 0.1.1 构建正式站零告警，CSS class 集合只多了一个 `md-visually-hidden`，1534 页的 `.md` 发现链接一条没变**——升级风险低；**收益集中在本地预览、草稿、一处 minify 崩溃修复和 9 页 description 截断**，线上读者几乎感觉不到；**代价是一次全站重传**——主题资源换了哈希，1110 个 HTML 都变。升不升见[升还是不升](#decision)。「同一份 markdown 双发布」这条线官方没有能借的：`llmstxt` 插件只出转换版，0.1.2 加的 `preprocess` 只能让它少丢一些，见 [preprocess](#llmstxt-preprocess)；本站不开插件，复制按钮和发现链接自己做了，见[最后的做法](#own-copy)；官方也不打算发布源文件，见[官方立场](#stance)。
+**升级的理由是两个已经影响网页的 bug**：0.0.62 带缓存构建时，改了被 `--8<--` 引用的真身，引用它的页还是旧的，而 `deploy.sh` 不清缓存；代码块里的 `src`、`href` 会被当成真链接改写。**代价是一次全站重传。**「同一份 markdown 双发布」这条线官方没有能借的：`llmstxt` 插件只出转换版，见 [preprocess](#llmstxt-preprocess)；本站不开插件，复制按钮和发现链接自己做了，见[最后的做法](#own-copy)；官方也不打算发布源文件，见[官方立场](#stance)。
 
 ## 跟本站有关的改动 { #relevant }
 
 | 版本 | 改动 | 对本站 |
 |---|---|---|
-| 0.0.63 | 被 snippet 引用的源文件改了，预览里引用它的页会重建（#950） | **好**：本站大量用 `--8<--` 引用真身，0.0.62 上改了真身，引用它的页不会自动重建 |
+| 0.0.63 | 被 snippet 引用的源文件改了，预览里引用它的页会重建（#950） | **好，升级的主要理由**：本站大量用 `--8<--` 引用真身。0.0.62 不只预览不重建，带缓存的 `build` 也不重建，部署会发出旧网页，见[实测](#test-build) |
 | 0.0.69 | 预览时监听软链目录和软链文件（#1010） | **好**：`assets/` 里的真身是软链，道理同上 |
 | 0.0.71–0.0.72 | 预览监听：扫描文件时误重启、同一秒内连改两次、ext4 复用 inode 都修了 | **好**：预览更稳 |
 | 0.0.69 | `minify` 遇到属性值里的多字节字符会 panic（#1013） | **好**：本站 10-17 起开着 minify。触发面窄——raw HTML 里把「“」这类全角引号当属性引号写，整站构建 panic，不报是哪一页；至今没碰上 |
@@ -23,7 +23,7 @@ description: "Zensical 钉在 0.0.62、最新 0.1.4：实测到 0.1.1 只差模�
 | UI 0.0.42 | 代码块复制修复；导航标签放不下时两边渐隐 | 无害：本站 8 个标签，窄屏能看到渐隐 |
 | 0.0.70 | `exclude_docs` / `draft_docs` / `not_in_nav` | 有用，但要配套改两处，见[草稿](#drafts) |
 | 0.0.72 | `privacy` 插件：外部资源下载进站内 | 能接管本站手工 vendor 的 mermaid 和 GLightbox，但默认下得太多，见 [privacy](#privacy)；不写进 `plugins` 就不生效 |
-| 0.0.72 | SuperFences 按配置里的扩展顺序生效；HTML 地址改写只改属性值、先解析字符引用 | 要看一眼：本站有 4 个自定义 fence、大量 raw HTML 和 iframe。0.1.1 实测产物只差模板层，见[实测](#test-build) |
+| 0.0.72 | SuperFences 按配置里的扩展顺序生效；HTML 地址改写只改属性值、先解析字符引用 | **好**：0.0.62 把代码块里写的 `src`、`href` 也当真链接改写，3 页的示例显示得和源文件不一样，见[实测](#test-build) |
 | 0.0.74 | 模板和主题资源改从单独的 `zensical-ui` 包取，钉死 `zensical-ui==0.0.41` | 要看一眼：本站 `overrides/` 覆盖了 `main.html`、`home.html`、`partials/source.html`。0.1.1 实测照旧生效：首页和各页的发现链接都还在 |
 | UI 0.0.39 | 内置加载器从 `mermaid@11` 换成 `@12`，图表配色改了 | 要看一眼：`overrides/main.html` 预先加载的 11.17.1 会被加载器直接拿去用。按代码看能配合：`initialize` 多传的 `theme: "default"` 本来就是默认值，`dropShadow` 是 12 才有的变量，渲染结果改取 `bindFunctions`（11 也是这个名字，旧代码取的 `fn` 一直是空的）。主题 CSS 新加了 `[filter*="drop-shadow"], [style*="drop-shadow"] { filter: none !important }`——本站手绘卡片的硬阴影在宿主 `div.mermaid` 上，图源码里没有 drop-shadow，碰不到。配色变没变上线后看一眼 |
 | 0.0.66 | sitemap 收录所有发布的页（#977） | 好坏参半：0.1.1 实测 880 条变 1109 条，见[实测](#test-build) |
@@ -34,6 +34,9 @@ description: "Zensical 钉在 0.0.62、最新 0.1.4：实测到 0.1.1 只差模�
 | UI 0.0.33 | Mermaid 节点标签的自定义颜色不再被盖掉（#241） | 要看一眼：本站 mermaid 有手绘卡片样式，标签颜色可能变 |
 | UI 0.0.35 | 搜索结果改走 instant navigation | 按代码看不影响：跳转经 `setLocation`，只有开了 `navigation.instant` 才无刷新，本站没开，init 脚本照常整页运行；升级后实测确认一次 |
 | UI 0.0.31–0.0.37 | ARIA 标注、跳转链接改指 `#__skip`、导航里代码符号后加间距 | 实测模板只差这些，class 没变 |
+| 0.1.6 | 正文引用的图片不存在就告警，带文件和行号（#1216） | **好**：`serve` 时当场看到。现有 3 条都在 `assets/` 的存档里，不拦部署 |
+| UI 0.0.45 | 表格、公式的滚动条跟主题走，mermaid 公式标签继承文字颜色 | 要看一眼：宽表格和长公式的滚动条样子会变 |
+| UI 0.0.46 | 手机上侧栏和搜索能用键盘打开，收起的侧栏不再抢焦点 | 无害 |
 | 0.0.68 | 要求 Python ≥ 3.11 | 无影响：本站是 3.13 |
 
 ## 跟本站无关的 { #irrelevant }
@@ -54,6 +57,7 @@ description: "Zensical 钉在 0.0.62、最新 0.1.4：实测到 0.1.1 只差模�
 - git-revision-date-localized（0.1.3）：本站没开；博客摘要和归档里的链接、edit URL 里的方括号转义（0.1.2，本站文件名没有方括号）；llms.txt 里 HTML 实体和链接里 `&` 的解码（0.1.3、0.1.4，#1180、#1192），本站不开插件；Windows 上的修订日期和 edit URL（0.1.4）
 - 预览不再重复监听 `docs/` 下的依赖（0.1.3，#1168）、链接校验扫长串空白不再卡（0.1.4）、阅读模式不显示行内图标（0.1.4）；rustix、soupsieve 安全更新（0.1.2，现在的 `uv.lock` 里没有 soupsieve），Docker 镜像更新（0.1.3、0.1.4）
 - 导航和搜索的细滚动条统一、RSS 发现链接、git-revision 的主题资源（UI 0.0.43），搜索面包屑对比度、搜索框加 `name`、阅读模式隐藏页面操作图标（UI 0.0.44）：本站样式表没碰滚动条
+- git-authors（0.1.5、0.1.6）、jupyter（0.1.7）：本站没有 `.ipynb`，也不显示作者；RSS 摘要、博客导航链接（0.1.7），`nav` 相对路径写法对齐 MkDocs（0.1.6），编辑器原子替换文件时预览反复重建（0.1.5），minify 保留 `noscript`（0.1.7）
 
 ## llmstxt 插件：导出的是转换版 { #llmstxt }
 
@@ -224,51 +228,38 @@ plugins:
 - `deploy.sh` 的 md 镜像加 `--exclude='*.draft.md'`，否则草稿源照样上桶
 - `check-links.py` 跳过 `*.draft.md`
 
-## 实测：用 0.1.1 构建正式站 { #test-build }
+## 实测：用 0.1.7 构建正式站 { #test-build }
 
-2026-11-16，工作树复制到 `tmp/`，清掉缓存分别用 0.0.62 和 0.1.1 构建，逐文件对比。10-15 用 0.0.70 测过一次，结论一致：
+2026-12-22，工作树复制到仓库外，分别用 0.0.62 和 0.1.7 构建，逐文件对比：
 
-- **两版都零告警**，不带缓存 13 秒、12 秒
-- **文件数 4856 对 4854**，差别有三处：主题的 6 个 CSS / JS 包换了哈希；`objects.inv` 不再生成——mkdocstrings 用的清单，本站用不到，部署时 `--delete` 会把桶里旧的删掉；点开头目录里的 `trellis-src/.trellis/…/journal-1.md` 不再出 HTML 页，它只是被 `--8<--` 引用的存档
-- **1110 个 HTML 有变化，抹掉资源哈希后只剩模板层**：generator 版本号、ARIA 属性、跳转链接改指 `#__skip`，minify 把代码块里的 `&quot;` 写成 `"`
-- **CSS class 集合只多了一个 `md-visually-hidden`**（按钮的无障碍文字），`zx-theme.css` 的选择器不受影响
-- **1534 页的 `.md` 发现链接一条没变**，description 修好 9 页
-- **sitemap 从 880 条变成 1109 条**：多出的里 169 条在 `gallery/images`、25 条在 `gallery/web`，都是不在 nav 里的页，比如各处的 `MIRROR`、上游原文存档 `handdraw-style/assets/AGENTS`。搜索引擎能发现更多页，也会收录这些存档
-- **一处没汉化**：复制失败提示是英文 "Could not copy to clipboard"，只在复制按钮出错时出现
+- **带缓存构建发旧网页，0.1.7 修好**：在 `deploy.sh` 末尾加一行注释再构建，0.0.62 上引用它的部署手册页还是旧的，删掉 `.cache` 才更新；0.1.7 带缓存也更新。改 `mkdocs.yml` 会让 0.0.62 也重建，平时常动 nav，所以一直没发现
+- **代码示例恢复原样 3 页**：比如 `engine.md` 源文件写 `src="ch1.js"`，0.0.62 的网页显示成 `src="../ch1.js"`。除这 3 页外，正文文字没有变化
+- **description 修好 9 页**，没有转义两次的
+- **`.md` 发现链接一条没变**；CSS class 只多了一个 `md-visually-hidden`，`zx-theme.css` 的选择器不受影响
+- **1149 个 HTML 有变化**：generator 版本号、ARIA 属性、跳转链接从标题的 id 换成标题前一个空的 `<a id="__skip">`
+- **sitemap 从 918 条变成 1148 条**：多出的是不在 nav 里的页，搜索引擎也会收录那些存档
+- **告警 3 条**，都是存档里的图片不存在：`lusion-bts-part-1.md`、`lusion-bts-part-3.md`、sandboard 的 `README.md`
+
+11-16 用 0.1.1、10-15 用 0.0.70 各测过一次，除了没测出缓存和代码示例这两条，结论一致。
 
 ## 升级要做什么 { #steps }
 
-1. `uv lock --upgrade-package zensical`，`pyproject.toml` 的下限顺手改成新版本；至少 0.1.2，description 不会被转义两次
-2. 构建正式站到 `tmp/`，确认零告警，和线上产物对比——[上面的实测](#test-build)到 0.1.1；比新版本时重点看页头两行发现链接、首页开屏、自定义 fence 和 raw HTML 多的页
-3. 部署。主题资源换了哈希，每页 HTML 都变——全站重传一次，0.1.1 是 1110 个 HTML 加 6 个主题包
-4. 上线后看一遍：首页开屏、mermaid 手绘卡片（加载器已换成 Mermaid 12，本站预加载的是 11.17.1）、提示框 / 折叠块 / 选项卡、代码块复制按钮、窄屏下的导航标签；搜一个带 ECharts 或公式的页，从搜索结果点进去，确认图和公式照常渲染
+1. `uv lock --upgrade-package zensical`，`pyproject.toml` 的下限顺手改成新版本，`uv sync`
+2. 构建后和升级前的 `site/` 逐页比正文、页头发现链接和 CSS class，看新增的告警
+3. 清掉 `.cache` 部署。主题资源换了哈希，每页 HTML 都变，全站重传一次
+4. 上线后看一遍：首页开屏、mermaid 手绘卡片（加载器是 Mermaid 12，本站预加载的是 11.17.1）、提示框 / 折叠块 / 选项卡、代码块复制按钮、宽表格、窄屏下的导航标签；搜一个带 ECharts 或公式的页，从搜索结果点进去，确认图和公式照常渲染
 5. 本地预览用 `localhost` 或 IP 打开；用域名反代看预览，`zensical serve` 加 `--external-origin` 写上那个地址，不然会被拒
-6. `CLAUDE.md`「两道链接校验」里 `invalid_links` 那段写的是 0.0.62 的情况，升级后核对一次
 
 只升版本不进[能力时间线](../../projects/wiki/index.md#timeline)；顺手接上 `draft_docs`、`privacy` 这类新功能才记一条。
 
-## 升还是不升 { #decision }
+## 决定 { #decision }
 
-2026-10-28 看完 0.0.73，定下先不升——没有非升不可的：
+2026-12-22 升到 0.1.7。此前四次复核（10-28 到 12-02）都定了先不升，因为把「改真身不重建」当成只影响本地预览；这次实测发现部署也中招，才升。
 
-- 「同一份 markdown 双发布」这条线官方没有新东西，也不打算发源文件，见[官方立场](#stance)
-- privacy 能替掉手工 vendor，但现在的做法能用
-- minify 的崩溃修复是唯一的防御性理由，触发面窄，至今没碰上
+以后值得专门看一眼的：
 
-2026-11-04 看过 0.0.74，下面的条件一条没碰上，照旧不升：llmstxt 只是不再丢图片，导出的还是转换版；新增的好处是 description 转义，改几处源文件的引号就能修，不用为它升级。
-
-2026-11-16 复核到 0.1.1：下面四条仍一条没碰上，Module API for Python 在路线图上还在「Up next」。0.1.x 没带来新的升级理由，但实测已经覆盖到 0.1.1，差别只在模板层；0.1.0 起官方进入三个月 beta。
-
-2026-12-02 复核到 0.1.4：四条仍一条没碰上。llmstxt 加了 `preprocess`，补不回源文件，rsync 照留，见 [preprocess](#llmstxt-preprocess)；Module API for Python 仍在「Up next」，`hooks` 仍不支持。真要升就直接上 0.1.4——description 不会转义两次，用域名反代看预览有 `--external-origin`。
-
-碰上下面任何一条再重新评估：
-
-- **本地预览改真身不重建，嫌烦了**：0.0.63、0.0.69 和 0.0.71–0.0.72 的监听修复都管这事
-- **想用 `draft_docs`**：得升，还要按[草稿](#drafts)那节改三处
-- **minify 真的 panic 了**：先查哪页 raw HTML 里有全角引号，改掉就能过；改不过就升
-- **官方 Module API for Python 上线**：看双发布能不能挪进构建
-
-风险低，什么时候想升都行，代价始终是那一次全站重传。
+- **官方 Module API for Python 上线**：看双发布能不能挪进构建。12-22 复核仍在「Up next」，并且标了 Spark first，先给付费会员；`hooks` 仍不支持
+- **想用 `draft_docs`**：版本已经够了，按[草稿](#drafts)那节改三处
 
 [^plugins]: [plugins.md，钉 commit](https://github.com/zensical/docs/blob/1a86815c8f96c9b171c91017cd8c2c90498d3a30/docs/compatibility/mkdocs/plugins.md)，2026-10-15 读。
 [^basics]: [basics.md，钉 commit](https://github.com/zensical/docs/blob/1a86815c8f96c9b171c91017cd8c2c90498d3a30/docs/setup/basics.md)，2026-10-15 读。
