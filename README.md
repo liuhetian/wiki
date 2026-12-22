@@ -47,6 +47,7 @@ overrides/            # 主题模板覆盖：首页开屏、按需引入 mermaid
 mkdocs.yml            # Zensical 兼容配置；nav 只是给人的策展层，不在 AI 链路上
 deploy.sh             # git pull → 链路校验 → 构建 → md 源镜像 + llms.txt → 钉 Content-Type 同步 COS
 deploy-cert/          # HTTPS 证书自动续期（acme.sh → DNSPod → COS API）
+skills/               # 给 npx skills add 用的安装入口，只有检查版本和下载整包的脚本，内容都在 docs/skills/
 courses-src/          # 不发布：课程的参考解法与生成脚本
 scripts/              # check-links.py（AI 链路闸门）、course.py（列出笔记里空着的自问题，以后也管课程的领题与归档）、lfs-cos-agent.py（自制 git-lfs 后端）、
                       # age-seal.sh / age-open.py（打码）、fetch-vendor.sh / build-fonts.py（升级 vendor 与字体）

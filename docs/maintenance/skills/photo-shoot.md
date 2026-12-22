@@ -30,7 +30,7 @@ description: "写真拍摄企划的维护记录：吸纳自 yang0/handraw-style 
     - **复刻提示词**：分享卡的调用句前缀 `@couple-photo-orchestrator` 改成 `@写真拍摄企划`，脚本同改
     - **frontmatter**：各页 `name` 改成中文能力名，`description` 改写成什么时候用、用了做什么；入口开头补领域建模，页尾加维护记录链接
     - **2026-10-19 在临时目录端到端跑过工程模式**：建工程 → 建主题 → 用译后的交接文件模板填一对情侣 → 校验 → `shot_board.py create` → `share_card.py` → `prepare-grid`（没编分享文案时被拦，编完放行）→ `register-grid` → `select` → `complete`，每步校验 VALID；换装的 create → prepare-grid → register-grid → select 也跑通。跑出两件上游文档没写的事，写进了页面：手动把主题 `stage` 改成 `LOOKS_CONFIRMED` 后要跑 `theme_manager.py switch` 同步主题登记，否则校验报 out of sync；`wardrobe_board.py select` 整个重写交接文件，`identity_map` 和几项策略要补回去
-    - 部署时整个目录打成 `photo-shoot.tar.gz`，声明写在入口首段
+    - 整个目录打成 `photo-shoot.tar.gz` 放在目录里，入口首段链过去
 
 ## 脚本 { #scripts }
 

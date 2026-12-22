@@ -93,4 +93,4 @@ Gallery 里别人的成品从哪来、收的时候改了什么、上游更新了
 
 验证流水线时搭的 mock skill，不解决实际问题。
 
-- [测试skill](mock-bundle/index.md) —— mock 抽象 skill，演示带脚本的 skill 怎么远程用、怎么整包用：两个子 skill 各带一个 foo.py、互相引用，其中一个脚本跨目录 import 另一个；改打包流水线或写带脚本的 skill 时拿来对照
+- [测试skill](mock-bundle/index.md) —— mock 抽象 skill，演示带脚本的 skill 怎么远程用、怎么整包用：两个子 skill 各带一个 foo.py、互相引用，其中一个脚本跨目录 import 另一个；改打包规矩或写带脚本的 skill 时拿来对照

@@ -1,0 +1,1 @@
+../../../../skills/agent-io/wiki.sh

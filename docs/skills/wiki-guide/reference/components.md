@@ -64,15 +64,23 @@ description: "本 wiki 自研的写法和 mermaid 的坑：iframe 嵌交互单�
 
 ## 整包下载 { #bundle }
 
-读者要把一个目录整个拿到本地时，页面写一句指引；部署时 `scripts/build-skill-bundles.py` 认这一句，把链接指向的目录原样打成 `<目录名>.tar.gz`，放在这个目录里：
+读者要把一个目录整个拿到本地时，把目录打成 `<目录名>.tar.gz` 放在这个目录里，页面写一句指引链过去：
 
 ```markdown
 要在本地运行或修改，直接将[整个工程](assets/terrace-survivors/source/source.tar.gz)下载到本地。
 ```
 
-- **前半写什么时候该下整包，后半固定**：脚本只认 `直接将[…](<目录>/<目录名>.tar.gz)下载到本地`，条件和链接名按场景写；skill 的条件固定一句，见[写 skill · 带脚本的 skill](../skill.md#scripts)
-- **这一句同时是指引和声明**：代码块和行内代码里写的不算；链了全站没人声明过的包，部署直接停住，免得线上挂一个 404 的包
-- **包放在被打包的目录里、以目录名命名**：解开是原样的目录树，跳过点开头的文件；包只在 `site/` 和桶里，不进 git
+- **谁改目录谁重新打包**：跟构建产物一样，和改动同一个 commit；部署不打包。在被打包目录的上一级跑，`n` 换成目录名：
+
+    ```bash
+    n=agent-io
+    tar -ch --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner \
+      --exclude='.*' --exclude='__pycache__' --exclude='*.pyc' --exclude="$n/$n.tar.gz" "$n" \
+      | gzip -n > "/tmp/$n.tar.gz" && mv "/tmp/$n.tar.gz" "$n/"
+    ```
+
+- **包里是整个目录，只改一句 `.md` 也要重打**：漏打了 `check-links.py` 会报「整包过期」，拦住部署
+- **前半句写什么时候该下整包**：按场景写，读者的 AI 照它决定下不下；skill 的写法见[写 skill · 带脚本的 skill](../skill.md#scripts)
 - **不附下载命令，不逐个罗列文件**：下载、解压读者的 AI 自己会写；要全部文件的下整包，读源码的顺页面链到的那几篇取
 
 活例：[3D 像素幸存者](../../../gallery/games/terrace-survivors.md#tweak)。

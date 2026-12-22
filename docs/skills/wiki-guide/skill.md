@@ -1,12 +1,12 @@
 ---
-description: "在 skills/ 下写或改 skill 时读（先读写作规范）：迷你、标准、抽象三种形态怎么判，自己跑通的 prompt 怎么挖填空，带脚本的 skill 怎么发，nav 怎么挂，页尾怎么链到维护记录；从外面收进来的另读收纳 skill"
+description: "在 skills/ 下写或改 skill 时读（先读写作规范）：迷你、标准、抽象三种形态怎么判，自己跑通的 prompt 怎么挖填空，带脚本的 skill 怎么发，怎么用 npx 装到本地并检查新版，nav 怎么挂，页尾怎么链到维护记录；从外面收进来的另读收纳 skill"
 ---
 
 # 写 skill
 
 skill 本质是渐进式披露的文档。markdown 里写的相对链接，渲染成网页后照样能访问到对应的文档 —— 静态网页就能替代本地目录当远程 skill 源，AI 依旧顺相对链接按需往下读。
 
-目录沿用 Anthropic 的 skill 形态和 authoring best practices[^bp]，文字守[写作规范](index.md)。本页管 skill 写成什么样：[三种形态](#layout)、[自己跑通的 prompt](#own-prompt)、[带脚本的 skill](#scripts)、[nav](#nav)、[页尾链到维护记录](#maintenance-record)。从外面收进来的，先照[收纳 skill](../collect/skill.md)走收纳步骤。
+目录沿用 Anthropic 的 skill 形态和 authoring best practices[^bp]，文字守[写作规范](index.md)。本页管 skill 写成什么样：[三种形态](#layout)、[自己跑通的 prompt](#own-prompt)、[带脚本的 skill](#scripts)、[装到本地](#local-install)、[nav](#nav)、[页尾链到维护记录](#maintenance-record)。从外面收进来的，先照[收纳 skill](../collect/skill.md)走收纳步骤。
 
 ## 三种最终形态 { #layout }
 
@@ -35,15 +35,14 @@ skill 本质是渐进式披露的文档。markdown 里写的相对链接，渲�
 
 ## 带脚本的 skill：远程为主，整包兜底 { #scripts }
 
-默认走网络请求：文档在网页上读，脚本用到哪个取哪个。skill 页面开头介绍那一段的末尾写这一句，一字不差，只换链接：
+默认走网络请求：文档在网页上读，脚本用到哪个取哪个。skill 页面开头介绍那一段的末尾写这一句：
 
 ```markdown
 如果要调用 2 次以上本 skill 中的脚本，直接将[本 skill](<目录名>.tar.gz)下载到本地。
 ```
 
-- **放在开头介绍段，不单独成节、不放进「用法」**：它是例外的指引，放进用法读起来像在引导人下载。要补一句为什么非整包不可（比如跑一次总入口就算调用多次），另起一句接在后面，别用分号连 —— 句号是标准句的一部分
-- **这一行是[整包下载](reference/components.md#bundle)的 skill 版**：条件固定写「调用 2 次以上脚本」，客户端照它决定要不要整包；部署怎么认、包放哪、链了没声明的包会怎样，见那一节
-- **链接指向要打的那个目录**：包放在被打包的目录里、以目录名命名。入口是 `index.md` 的打它自己的目录，链接就是 `<目录名>.tar.gz`；Gallery 里不占 `index.md` 的单页打它的工程目录，比如[彩色手绘三维穿梭视频](../../gallery/video/collected/gallery-parallax-ink.md)写的是 `assets/parallax-ink-starter/parallax-ink-starter.tar.gz`，包里只有工程，页面照旧在网页上读
+- **放在开头介绍段，不单独成节、不放进「用法」**：它是例外的指引，放进用法读起来像在引导人下载。要补一句为什么非整包不可（比如跑一次总入口就算调用多次），另起一句接在后面
+- **包怎么打、什么时候重打**，见[整包下载](reference/components.md#bundle)。Gallery 里不占 `index.md` 的单页打它的工程目录，比如[彩色手绘三维穿梭视频](../../gallery/video/collected/gallery-parallax-ink.md)，包里只有工程，页面照旧在网页上读
 - **整个 skill 都调用不到 2 次的不写**：脚本单文件、自包含，远程取一个就够，比如 agent-io 的 `pdf_read.py`
 - **调用一次也要整包的，在子 skill 里说一句**，链到上级的包，比如[数字数](../../maintenance/mock-bundle/count/index.md)页的 `所以调用一次也要整包：直接将[测试skill](../mock-bundle.tar.gz)下载到本地`
 - **文档里只写相对路径**：链接相对当前文件，命令相对 skill 自己的目录，直接写 `python3 scripts/xxx.py`
@@ -56,6 +55,44 @@ skill 本质是渐进式披露的文档。markdown 里写的相对链接，渲�
 - **不讲根目录**：相对路径的基准就是文档自己的位置，这是 URL 和文件系统的默认语义；复制按钮还会把链接转成绝对地址。入口页再写一句「根目录是 `…/skills/x/`，相对路径拼上它」，等于另立一个基准，在抽象 skill 里和子 skill 的目录对不上。实测过：subagent 照这句把子 skill 的 `scripts/foo.py` 拼到父目录下，拿到 404
 
 活例：[测试skill](../../maintenance/mock-bundle/index.md)，专为这一节做的 mock，两个子 skill 互相引用，一个脚本跨目录 import 另一个。
+
+## 装到本地：调用时检查新版 { #local-install }
+
+常用的 skill 整个装到本地，每次调用先跟网站比一下版本，有新版就给出更新命令。内容只从网站来，GitHub 仓库根的 `skills/<名字>/` 只放两个文件，给标准的安装命令用：
+
+```bash
+npx skills add liuhetian/wiki --skill agent-io -a claude-code -g
+```
+
+装完第一次调用时还没有内容，AI 照提示跑更新命令，把整包解压到同目录的 `<名字>/`。
+
+要让一个 skill 能这样装，它得先有[整包](reference/components.md#bundle)，再照 `skills/agent-io/` 建一份：
+
+- `SKILL.md` 换掉名字、地址和 `description`。`name` 用小写英文和连字符，`description` 跟着 `docs/` 里那份写，写清什么时候用
+
+    ````markdown
+    ---
+    name: agent-io
+    description: "Agent 基础能力：读 PDF、音频、视频、邮件，生成音频、图片、视频，网络搜索，读取网页，解析小红书、抖音、B 站、公众号、YouTube 等分享链接，调用其他大模型"
+    allowed-tools: Bash(sh "${CLAUDE_SKILL_DIR}/wiki.sh" *)
+    ---
+
+    !`sh "${CLAUDE_SKILL_DIR}/wiki.sh" check # 使用前先检查更新：在本文件所在目录运行 sh wiki.sh check`
+
+    - 检查结果提示有新版或还没下载，先运行给出的更新命令
+    - 正文在 [agent-io/index.md](agent-io/index.md)，更新完再读，照着执行。文档和脚本都用本地的，不用再下整包；指到本 skill 外面的链接，去 https://wiki.liuhetian.work/skills/agent-io/ 下按同样的相对路径读
+    ````
+
+- [`wiki.sh`](assets/wiki.sh) 只改开头的整包地址
+
+几条容易弄错的：
+
+- **不标版本号**：版本就是整包的 `ETag`，服务器自动给，`wiki.sh update` 下载时记进 `.version`；提示里的日期是整包的上传日期。改了 skill 重新打包、部署，就是发新版
+- **`` !`…` `` 是 Claude Code 的扩展**，不在 Agent Skills 标准里：AI 读到内容之前先执行，只留下输出。别的 Agent 不执行，看到的是原文，所以命令后面用 `#` 注释写明要自己跑一次；Claude Code 执行完整行换成输出，注释跟着消失
+- **正文不写进 `SKILL.md`**：它在更新之前就读进去了，写在里面读到的是旧的
+- **检查失败也正常退出**：命令报错会中止整个 skill，断网时本地的就用不了了
+- **不靠 npx 装内容**：它克隆时跳过 LFS，图片、字体、整包都只剩指针文件
+- **只给常用的几个 skill 建**，其余照旧用网址
 
 ## nav { #nav }
 

@@ -1,6 +1,6 @@
 ---
 name: 测试skill
-description: "mock 抽象 skill，演示带脚本的 skill 怎么远程用、怎么整包用：两个子 skill 各带一个 foo.py、互相引用，其中一个脚本跨目录 import 另一个；改打包流水线或写带脚本的 skill 时拿来对照"
+description: "mock 抽象 skill，演示带脚本的 skill 怎么远程用、怎么整包用：两个子 skill 各带一个 foo.py、互相引用，其中一个脚本跨目录 import 另一个；改打包规矩或写带脚本的 skill 时拿来对照"
 ---
 
 # 测试skill

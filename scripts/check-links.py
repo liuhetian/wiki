@@ -5,7 +5,7 @@
 给人的策展层、不在 AI 链路上。所以一篇文章漏挂链接 = 对 AI 不存在，nav 里有它
 也没用。这个校验就是那道闸门，在 deploy.sh 构建前跑，不过就不许部署。
 
-七项检查：
+八项检查：
 
 1. 父级链接 —— 每篇 .md 必须被**某个祖先目录**的索引页用 markdown 链接直接指向。
    索引页指 index.md / SKILL.md 两种：SKILL.md 是上游主文件，照样承担链接责任。
@@ -30,8 +30,6 @@
    构建通过、线上直接 404。判据是「代码块之外的引用」—— 写作规范和 skill 文档里
    大量在 ``` 块和行内 `code` 里举例写路径（活例：写作规范演示 ![](assets/xxx.png)
    该怎么写），那些是示范不是引用，先剥掉再查，否则全是误报。
-   skill 整包（<目录>/<目录名>.tar.gz）部署时才生成，目录在就算存在；有没有用标准那一行
-   声明，归 build-skill-bundles.py 在部署时拦。
 
 6. 复制带源地址 —— 目录下有页面在代码块之外链回本目录的 index.md / SKILL.md，这个入口的
    frontmatter 就要写 `copy_source: true`；没人链回却写了也报。复制按钮（vendor/md-copy.js）
@@ -48,6 +46,11 @@
    文件的相对链接全成了构建警告。正文里写一句路径不算引用 —— 那指的是原仓库同版本，
    读的哪个 commit 写在维护记录里。
 
+8. 整包过期 —— <目录>/<目录名>.tar.gz 是改目录的人手动打的，漏打了页面和下载都不报错，读者
+   拿到的却是旧脚本。这里把包里的文件和目录逐个比内容，多了、少了、不一样都报；只查，不代打。
+   点开头的、__pycache__、.pyc 和包自己不算，软链按真身比，与打包命令的 --exclude 一致
+   （命令见写作规范 · 整包下载）。
+
 豁免：文件顶部（前 5 行内）写 `<!-- link-check-ok: 理由 -->` 可跳过检查 1 和 3。
 理由写在文件里而不是脚本白名单里 —— 挪文件不会让豁免失效，读到那个文件的人也
 立刻知道为什么。注意：本 wiki 不给旧路径留存根页，旧网址靠 mkdocs.yml 的 redirects 兜，
@@ -56,8 +59,10 @@
 assets/ 下的 .md 不当文章查：那里只放被页面引用的原件（`--8<--` 引的源码、iframe 的 demo），
 AI 从引用它的那一页走过去，不靠索引页挂链、不进 nav。源码存档有没有人引，归检查 7。
 """
+import os
 import re
 import sys
+import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,9 +124,31 @@ def nav_pages() -> set:
     return set(NAV_ENTRY.findall(nav))
 
 
-def is_bundle(target: Path) -> bool:
-    """<目录>/<目录名>.tar.gz：部署时才由 build-skill-bundles.py 生成，目录在就算存在。"""
-    return target.name == f"{target.parent.name}.tar.gz" and target.parent.is_dir()
+def bundle_diff(archive: Path) -> str:
+    """整包和它所在目录的内容差异，一致就是空串。"""
+    folder = archive.parent
+    skipped = lambda name: name.startswith(".") or name == "__pycache__" or name.endswith(".pyc")
+    want = {}
+    for cur, dirs, files in os.walk(folder, followlinks=True):
+        dirs[:] = [d for d in dirs if not skipped(d)]
+        for f in files:
+            path = Path(cur) / f
+            if not skipped(f) and path != archive:
+                want[f"{folder.name}/{path.relative_to(folder).as_posix()}"] = path
+    try:
+        with tarfile.open(archive) as tar:
+            have = {m.name: tar.extractfile(m).read() for m in tar if m.isfile()}
+    except (tarfile.TarError, EOFError, OSError) as e:
+        return f"包打不开（{type(e).__name__}）；要是 LFS 指针就先 git lfs pull"
+    changes = [
+        ("目录里有、包里没有", sorted(want.keys() - have.keys())),
+        ("包里有、目录里没有", sorted(have.keys() - want.keys())),
+        ("内容不同", sorted(n for n in want.keys() & have.keys() if want[n].read_bytes() != have[n])),
+    ]
+    return "；".join(
+        f"{what} {len(names)} 个：{'、'.join(names[:3])}{' 等' if len(names) > 3 else ''}"
+        for what, names in changes if names
+    )
 
 
 def frontmatter(text: str) -> str:
@@ -179,7 +206,7 @@ def asset_refs(md: Path) -> list:
             resolved = DOCS / target.lstrip("/")
         else:
             resolved = (md.parent / target).resolve()
-        if not resolved.exists() and not is_bundle(resolved):
+        if not resolved.exists():
             missing.append(target)
     return missing
 
@@ -255,6 +282,12 @@ def main() -> int:
         if f.is_file() and f.resolve() not in cited
     )
 
+    # 8. 整包和目录内容对得上
+    stale = [
+        f"{rel(b)}  →  {diff}" for b in sorted(DOCS.rglob("*.tar.gz"))
+        if b.name == f"{b.parent.name}.tar.gz" and (diff := bundle_diff(b))
+    ]
+
     orphans, unregistered, unresolved, dead_assets = [], [], [], {}
     for md in all_md:
         r = rel(md)
@@ -318,6 +351,11 @@ def main() -> int:
         uncited,
         "正文要用就 --8<-- 按行引；用不到就删，要引原文就摘句，钉 commit 的永链写进脚注",
     )
+    report(
+        "整包过期 —— 目录改过，包没有重打，读者下载到的是旧的",
+        stale,
+        "重新打包，命令见 docs/skills/wiki-guide/reference/components.md 的「整包下载」",
+    )
     if dead_assets:
         print(f"\n✗ 引用了不存在的本地资源（{len(dead_assets)} 个文件）", file=sys.stderr)
         for md, targets in dead_assets.items():
@@ -331,7 +369,7 @@ def main() -> int:
 
     failed = (len(orphans) + len(unregistered) + len(dead_links)
               + len(unresolved) + len(dead_assets)
-              + len(missing_source) + len(extra_source) + len(uncited))
+              + len(missing_source) + len(extra_source) + len(uncited) + len(stale))
     checked = sum(1 for m in all_md if "assets" not in rel(m).parts)
     if failed:
         print(f"\n链路校验未通过：{failed} 处问题（检查了 {checked} 篇）", file=sys.stderr)
