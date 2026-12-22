@@ -51,7 +51,7 @@ description: "AI 友好的个人知识库：每个页面在同域提供 .md 源�
 - [2D 动画](gallery/animation/index.md) —— 能动的二维动画配做出它的 prompt：一句话让 AI 写出的纯 SVG [鹈鹕骑自行车](gallery/animation/pelican-bicycle.md)
 - [3D 模型](gallery/models/index.md) —— 能转着看的三维模型配做出它的 prompt：本站用代码拼的[小橘猫](gallery/models/orange-cat.md)、[绵羊](gallery/models/sheep.md)和[树](gallery/models/tree.md)
 - [人设](gallery/personas/index.md) —— 角色设定一人一页：[SEOA｜徐星澄](gallery/personas/seoa.md)，24 岁，主舞兼创作型歌手
-- [游戏玩法](gallery/games/index.md) —— 能直接在浏览器里玩的 demo 配做出它的 prompt：本站用一段 prompt 做的[低多边形 3D 牧场](gallery/games/lowpoly-ranch.md)，照小红书视频复刻的[压路机修出来的小镇](gallery/games/duck-road.md)，参照 PokéBonk 技术方案做的[3D 像素幸存者](gallery/games/terrace-survivors.md)，照小红书视频复刻的港口沙盘[果冻码头](gallery/games/harbor-jelly.md)
+- [游戏玩法](gallery/games/index.md) —— 能直接在浏览器里玩的 demo 配做出它的 prompt：本站用一段 prompt 做的[低多边形 3D 牧场](gallery/games/lowpoly-ranch.md)，照小红书视频复刻的[压路机修出来的小镇](gallery/games/duck-road.md)，参照 PokéBonk 技术方案做的[3D 像素幸存者](gallery/games/terrace-survivors.md)，照小红书视频复刻的港口沙盘[果冻码头](gallery/games/harbor-jelly.md)，以及[铲雪车](gallery/games/snow.md)、[熨斗](gallery/games/iron.md)、[多米诺](gallery/games/domino.md)、[扫地机器人](gallery/games/vac.md)、[高压水枪](gallery/games/wash.md)、[枯山水](gallery/games/zen.md)、[泡泡纸](gallery/games/bubble.md)、[切沙](gallery/games/sand.md)
 - 音频区还没有收录
 
 ## Skills
@@ -70,7 +70,7 @@ description: "AI 友好的个人知识库：每个页面在同域提供 .md 源�
 
 - [社区和论坛](bookmarks/community.md) —— linux.do
 - [人](bookmarks/people.md) —— 小红书、linux.do 上的作者，工作室 Lusion
-- [合集和导航站](bookmarks/collections.md) —— prompt 卡牌图鉴、agent 用例合集、梯子合集
+- [合集和导航站](bookmarks/collections.md) —— 游戏 UI 截图库、prompt 卡牌图鉴、agent 用例合集、梯子合集
 - [工具和服务](bookmarks/tools.md) —— 接码、买号、下歌、内网穿透、社交平台数据 API、下小说、买礼品卡、UI 音效
 
 ## 维护
