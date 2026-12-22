@@ -1,5 +1,5 @@
 {
-  "name": "edgeone",
+  "name": "site-deploy",
   "private": true,
   "type": "module",
   "dependencies": {

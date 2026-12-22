@@ -111,7 +111,7 @@ AI 读 `/wiki/dev.md`：
 
 选 Makers 之前先看三条够不够：一次请求 CPU 约 200 ms 内做得完、函数包压得进几百 KB、数据用对象存储那种「整个读、整个写」放得下。有一条不够，边缘函数就不合适，改用云函数或者自己的服务器。
 
-照着做的步骤和实测出来的限制在 skill [使用 EdgeOne](../skills/edgeone/index.md)。
+照着做的步骤和实测出来的限制在 skill [网站部署](../skills/site-deploy/index.md)。
 
 [^overview]: EdgeOne 文档「选择业务场景」，<https://edgeone.ai/zh/document/69865>，读于 2026-11-18。
 [^access]: EdgeOne 文档「接入模式」，<https://edgeone.ai/zh/document/46435>，读于 2026-11-18。

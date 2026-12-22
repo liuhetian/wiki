@@ -1469,13 +1469,16 @@ nav:
               - 处理工作台的反馈: skills/video-gaze-follow/reference/feedback.md
               - 抠图: skills/video-gaze-follow/reference/matting.md
       - 建站与部署:
-          - 使用 EdgeOne:
-              - skills/edgeone/index.md
-              - 建项目与部署: skills/edgeone/reference/deploy.md
-              - 绑域名与 HTTPS: skills/edgeone/reference/domain.md
-              - 全站上锁: skills/edgeone/reference/site-lock.md
-              - Blob 存储: skills/edgeone/reference/blob.md
-              - 边缘函数的限制: skills/edgeone/reference/functions.md
+          - 网站部署:
+              - skills/site-deploy/index.md
+              - 建项目与部署: skills/site-deploy/reference/deploy.md
+              - 绑域名与 HTTPS: skills/site-deploy/reference/domain.md
+              - 公开站: skills/site-deploy/reference/public-site.md
+              - 全站上锁: skills/site-deploy/reference/site-lock.md
+              - 边缘函数的限制: skills/site-deploy/reference/functions.md
+              - Blob 存储: skills/site-deploy/reference/blob.md
+              - 子账号按前缀授权: skills/site-deploy/reference/keys.md
+              - 限时分享地址: skills/site-deploy/reference/share-link.md
       - 逆向与安全:
           - Windows 软件逆向: skills/exe-reverse.md
   - 收藏夹:
@@ -1528,6 +1531,7 @@ nav:
               - Vibe 知识短片: maintenance/skills/vibe-knowledge-film.md
               - Hairline 等距线稿图: maintenance/skills/hairline.md
               - 视线跟随网页: maintenance/skills/video-gaze-follow.md
+              - 网站部署: maintenance/skills/site-deploy.md
           - 实测用的示例:
               - 测试skill:
                   - maintenance/mock-bundle/index.md

@@ -84,7 +84,7 @@ curl -H "X-Password: $WIKI_PASSWORD" https://<站点域名>/llms.txt
 1. 建一个私有读的 COS 桶。
 2. 在 CAM 建一个只开编程访问的子账号，自定义策略只给这个桶的 `cos:GetObject`、`cos:HeadObject`，把它的密钥交给 AI。
 
-AI 做的部分 —— 传内容、建中国大陆加速的项目、部署函数、绑域名配证书、跑验收 —— 写成了 skill：[使用 EdgeOne](../../skills/edgeone/index.md) 的[全站上锁](../../skills/edgeone/reference/site-lock.md)。
+AI 做的部分 —— 传内容、建中国大陆加速的项目、部署函数、绑域名配证书、跑验收 —— 写成了 skill：[网站部署](../../skills/site-deploy/index.md) 的[全站上锁](../../skills/site-deploy/reference/site-lock.md)。
 
 ## 自带 CDN 不等于正文能进缓存 { #no-cache }
 

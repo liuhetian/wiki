@@ -54,6 +54,7 @@ description: "维护板块：skill 和 Agent 能力背后的事，分两部分�
 - [Vibe 知识短片（vibe-knowledge-film）](skills/vibe-knowledge-film.md) —— 吸纳自 HeyChengC/vibe-knowledge-film（MIT），钉在 62d5150；上游本来是中文，SKILL.md、7 篇 reference、引擎、脚本和 5 段示例收齐，文档路径改成链接；粗讲页和它共用这篇，两段样片 GIF 转 mp4，未实跑
 - [Hairline 等距线稿图（hairline）](skills/hairline.md) —— 吸纳自 lucasmarkes/hairline（MIT），钉在 37d2e78（v0.5.1）；hairline-create 收齐中译、hairline-adopt 并进入口，脚本、引擎、页面模板和示例一字没改，文档进 reference/、脚本进 scripts/；Gallery demo 用 npm 包 0.5.1 的构建产物原样跑；未实跑
 - [视线跟随网页（video-gaze-follow）](skills/video-gaze-follow.md) —— 取自本机 glare 工程里的自有 skill，没进 git，按 2026-12-12 的文件收齐；dev/ 开发记录不收，出图换成 agent-io 的 gpt-image-2.5，视频仍默认 maji，脚本和工作台模板一字没改；未实跑
+- [网站部署（site-deploy）](skills/site-deploy.md) —— 网站部署的维护记录：自有 skill，由使用 EdgeOne 改名并入，2026-12-22 加了公开站、子账号按前缀授权、限时分享地址三页；记录要满足的需求、公开站为什么选私有桶加 CDN、当天实测的结果、哪些脚本没实跑
 
 ## Gallery 收录 { #gallery }
 

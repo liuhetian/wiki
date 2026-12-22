@@ -49,7 +49,7 @@ description: "把项目 docs/ 挂成可双读的 wiki 站点时用（可选）�
 
 ## EdgeOne Makers 等边缘平台特例
 
-边缘平台没有「服务进程」：HTML 页面由平台直接当静态文件发，只有 `.md` 落到函数。先读[边缘函数的限制](../edgeone/reference/functions.md)：
+边缘平台没有「服务进程」：HTML 页面由平台直接当静态文件发，只有 `.md` 落到函数。先读[边缘函数的限制](../site-deploy/reference/functions.md)：
 
 - `.md` 原文打进函数包
 - 函数按文件夹分派请求，接口和 `.md` 共用最顶层入口，别给 wiki 另开入口
